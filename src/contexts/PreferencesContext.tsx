@@ -1,39 +1,13 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-
-type Theme = 'light' | 'dark';
-type Lang = 'ES' | 'EN';
-
-interface PreferencesContextType {
-  theme: Theme;
-  lang: Lang;
-  toggleTheme: () => void;
-  setLang: (lang: Lang) => void;
-}
-
-const STORAGE_KEY_THEME = 'saru-theme';
-const STORAGE_KEY_LANG = 'saru-lang';
-
-function getInitialTheme(): Theme {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY_THEME);
-    if (stored === 'light' || stored === 'dark') return stored;
-  } catch {
-    /* localStorage unavailable */
-  }
-  return 'light';
-}
-
-function getInitialLang(): Lang {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY_LANG);
-    if (stored === 'ES' || stored === 'EN') return stored;
-  } catch {
-    /* localStorage unavailable */
-  }
-  return 'ES';
-}
-
-const PreferencesContext = createContext<PreferencesContextType | null>(null);
+import { useEffect, useState, type ReactNode } from 'react';
+import {
+  PreferencesContext,
+  STORAGE_KEY_LANG,
+  STORAGE_KEY_THEME,
+  getInitialLang,
+  getInitialTheme,
+  type Lang,
+  type Theme,
+} from './preferences';
 
 export const PreferencesProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
@@ -49,6 +23,7 @@ export const PreferencesProvider = ({ children }: { children: ReactNode }) => {
   }, [theme]);
 
   useEffect(() => {
+    document.documentElement.lang = lang.toLowerCase();
     try {
       localStorage.setItem(STORAGE_KEY_LANG, lang);
     } catch {
@@ -63,10 +38,4 @@ export const PreferencesProvider = ({ children }: { children: ReactNode }) => {
       {children}
     </PreferencesContext.Provider>
   );
-};
-
-export const usePreferences = (): PreferencesContextType => {
-  const ctx = useContext(PreferencesContext);
-  if (!ctx) throw new Error('usePreferences must be used within a <PreferencesProvider>');
-  return ctx;
 };

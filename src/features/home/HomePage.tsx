@@ -1,16 +1,29 @@
-/* src/features/home/HomePage.tsx */
-import { getFeaturedArticle, getLatestArticles } from '../../services/mockData';
-import { FeaturedArticle } from './components/FeaturedArticle';
-import { LatestArticles } from './components/LatestArticles';
+import { useEffect } from 'react';
+import { siteContent } from '../../content/site';
+import { usePreferences } from '../../hooks/usePreferences';
+import { About } from './components/About';
+import { Contact } from './components/Contact';
+import { Hero } from './components/Hero';
+import { Products } from './components/Products';
+import { Projects } from './components/Projects';
 
 export const HomePage = () => {
-  const featured = getFeaturedArticle();
-  const latest = getLatestArticles();
+  const { lang } = usePreferences();
+  const content = siteContent[lang];
+
+  useEffect(() => {
+    document.title = content.meta.title;
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.setAttribute('content', content.meta.description);
+  }, [content]);
 
   return (
     <>
-      {featured && <FeaturedArticle article={featured} />}
-      <LatestArticles articles={latest} />
+      <Hero />
+      <Projects />
+      <Products />
+      <About />
+      <Contact />
     </>
   );
 };

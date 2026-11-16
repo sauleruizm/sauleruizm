@@ -7,7 +7,14 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "new-story": "node scripts/new-story.mjs",
+    "profiles:generate": "node scripts/generate-profile-agents.mjs",
+    "quality": "node scripts/quality.mjs",
+    "test:workflow": "node --test scripts/test-workflow.mjs scripts/test-profiles.mjs",
+    "workflow": "node scripts/workflow.mjs",
+    "worktree": "node scripts/worktree.mjs",
+    "audit": "pnpm audit --audit-level=high"
   },
   "dependencies": {
     "react": "^19.2.6",

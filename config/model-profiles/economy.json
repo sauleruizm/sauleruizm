@@ -1,0 +1,24 @@
+{
+  "id": "economy",
+  "name": "Económico",
+  "description": "Modelos gratuitos de OpenCode. Sin fallback automático a modelos de pago.",
+  "billing": "Modelos gratuitos de OpenCode",
+  "models": {
+    "orchestrator": "opencode/deepseek-v4.1-flash-free",
+    "spec-writer": "opencode/deepseek-v4.1-flash-free",
+    "designer": "opencode/nemotron-3.5-super-vl-free",
+    "planner": "opencode/deepseek-v4.1-flash-free",
+    "implementer": "opencode/deepseek-v4.1-flash-free",
+    "verifier": "opencode/mimo-v2.6-flash-free",
+    "reviewer": "opencode/big-pickle",
+    "security-reviewer": "opencode/big-pickle",
+    "pr-writer": "opencode/mimo-v2.6-flash-free",
+    "docs-writer": "opencode/mimo-v2.6-flash-free",
+    "free-worker": "opencode/deepseek-v4.1-flash-free"
+  },
+  "notes": [
+    "Si un modelo gratuito no está disponible, detenerse; no cambiar a un modelo de pago.",
+    "El perfil gratuito no sustituye la revisión humana de seguridad ni las herramientas especializadas.",
+    "Las tareas críticas pueden requerir cambiar a perfil equilibrado con aprobación."
+  ]
+}

@@ -1,4 +1,4 @@
-import { usePreferences } from '../contexts/PreferencesContext';
+import { usePreferences } from './usePreferences';
 
 export const useTheme = () => {
   const { theme, toggleTheme } = usePreferences();
