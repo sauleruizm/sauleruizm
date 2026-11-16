@@ -23,6 +23,7 @@
 | Unitarias | |
 | Navegador | |
 | Accesibilidad | |
+| SEO | |
 | Seguridad | |
 
 ## Evidencia visual
@@ -45,4 +46,7 @@
 - [ ] Seguridad aprobada.
 - [ ] Commit aprobado.
 - [ ] No hay secretos ni datos personales en el diff.
+- [ ] La interfaz se revisó contra `frontend-design` cuando aplica.
+- [ ] Se revisaron las reglas aplicables de `vercel-react-best-practices` cuando hay React/Next.js.
+- [ ] Se revisó SEO con `seo-audit` cuando hay páginas públicas, con sus limitaciones.
 - [ ] El PR no se fusiona automáticamente.

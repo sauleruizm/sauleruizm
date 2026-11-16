@@ -11,6 +11,13 @@ description: Produce una dirección visual y un prototipo navegable aprobable an
 - `specs/<id>/design/prototype/index.html` navegable, autocontenido y sin dependencias externas, cuando la historia tenga interfaz.
 - `specs/<id>/design/README.md` con cómo abrirlo y qué es ficticio.
 
+## Skills de interfaz
+
+- Carga `frontend-design` antes de definir la dirección visual y sigue su proceso de plan, crítica y construcción.
+- Si la historia incluye páginas públicas o contenido indexable, carga también `seo-audit` y recoge en el diseño títulos, jerarquía de encabezados, metadatos, canonical/hreflang, datos estructurados y estructura de enlaces.
+- La identidad, paleta y requisitos aprobados por el usuario **prevalecen** sobre las preferencias estéticas de la skill. No descartes una dirección aprobada solo porque la skill la considere un default.
+- No implementes componentes React en esta etapa; `vercel-react-best-practices` se aplica en plan e implementación.
+
 ## Reglas
 
 1. Lee `spec.md` y los criterios de aceptación antes de diseñar.

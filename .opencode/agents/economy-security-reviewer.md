@@ -1,7 +1,7 @@
 ---
 description: "Revisa secretos, autorización, datos y dependencias (perfil Económico)"
 mode: subagent
-model: opencode/big-pickle
+model: opencode-go/iceman-contributor-free
 permissions:
   - action: edit
     resource: "*"

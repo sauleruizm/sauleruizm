@@ -20,6 +20,12 @@ description: Revisa un diff aprobado en busca de bugs, regresiones y pruebas fal
 6. No modifiques código de producción.
 7. Deja `review` en `pending-approval` o bloqueada.
 
+## Revisión de interfaz, React y SEO
+
+- `frontend-design`: comprueba que la implementación sigue la dirección aprobada, la jerarquía tipográfica, el espaciado, los estados, el responsive, el foco visible y el copy. Señala desviaciones, no preferencias personales.
+- `vercel-react-best-practices`: revisa solo las reglas aplicables al stack. En este repositorio React/Vite no exijas patrones de Next.js. Considera que React Compiler reduce la necesidad de memoización manual.
+- `seo-audit`: cuando haya páginas públicas, revisa título, meta description, H1, canonical/hreflang, datos estructurados, sitemap/robots, alt de imágenes, enlaces internos y Core Web Vitals. Recuerda que `curl` y `web_fetch` no detectan schema inyectado por JavaScript; no declares “no hay schema” sin renderizar la página.
+
 ## Reglas
 
 - No inventes problemas ni cites archivos que no existen.

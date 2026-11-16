@@ -1,7 +1,7 @@
 ---
 description: "Orquesta historias SaruFlow con el perfil Económico y delega en sus agentes"
 mode: primary
-model: opencode/deepseek-v4.1-flash-free
+model: opencode-go/beam-free#high
 permissions:
   - action: edit
     resource: "*"
@@ -35,3 +35,4 @@ Eres el orquestador del perfil Económico. Lee `docs/ai-workflow/MANUAL.md`, `AG
 - No hagas commit, push, PR ni merge sin la aprobación específica.
 - Si un artefacto aprobado cambia, las aprobaciones posteriores quedan invalidadas.
 - Si falta información, pregunta antes de inventar requisitos.
+- Para interfaces, asegura que el diseñador cargue `frontend-design`; para React/Next.js, que plan e implementación carguen `vercel-react-best-practices`; para páginas públicas, que plan, implementación, verificación y revisión carguen `seo-audit`.

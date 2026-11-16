@@ -11,6 +11,9 @@ Comprueba el entorno de SaruFlow. No modifiques archivos.
    - `.opencode/commands/story.start.md`
    - `scripts/new-story.mjs`, `scripts/workflow.mjs`, `scripts/quality.mjs`, `scripts/worktree.mjs`, `scripts/generate-profile-agents.mjs`
    - `config/model-profiles/balanced.json`, `config/model-profiles/economy.json`
+   - `.agents/skills/frontend-design/SKILL.md`
+   - `.agents/skills/vercel-react-best-practices/SKILL.md`
+   - `.agents/skills/seo-audit/SKILL.md`
    - `quality.config.json`
    - `opencode.jsonc`
 3. Comprueba que la constitución no conserva placeholders como `[PRINCIPLE_1_NAME]`.

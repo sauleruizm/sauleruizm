@@ -11,7 +11,7 @@
     "new-story": "node scripts/new-story.mjs",
     "profiles:generate": "node scripts/generate-profile-agents.mjs",
     "quality": "node scripts/quality.mjs",
-    "test:workflow": "node --test scripts/test-workflow.mjs scripts/test-profiles.mjs",
+    "test:workflow": "node --test scripts/test-workflow.mjs scripts/test-profiles.mjs scripts/test-skills.mjs",
     "workflow": "node scripts/workflow.mjs",
     "worktree": "node scripts/worktree.mjs",
     "audit": "pnpm audit --audit-level=high"

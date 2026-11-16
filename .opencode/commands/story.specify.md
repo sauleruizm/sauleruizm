@@ -12,6 +12,7 @@ Procedimiento:
 2. Lanza el subagente indicado en la columna **Agente** con este encargo:
    - cargar el skill `spec-authoring`;
    - escribir `specs/$1/spec.md` y `specs/$1/acceptance.md`;
+   - si hay páginas públicas o contenido indexable, cargar `seo-audit` y añadir requisitos SEO verificables;
    - resolver ambigüedades con un máximo de 3 preguntas;
    - no implementar ni modificar `src/`;
    - dejar `spec` en `pending-approval`.

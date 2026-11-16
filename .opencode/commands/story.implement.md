@@ -11,6 +11,9 @@ Procedimiento:
 2. Ejecuta `node scripts/workflow.mjs models $1` y localiza la fila `implementer`.
 3. Lanza el subagente indicado en la columna **Agente** con este encargo:
    - cargar el skill `implementation-work`;
+   - para interfaces, cargar `frontend-design` y respetar la dirección aprobada;
+   - para React/Next.js, cargar `vercel-react-best-practices` y aplicar solo reglas compatibles;
+   - para páginas públicas, cargar `seo-audit` e implementar lo que aplique;
    - implementar solo la tarea indicada o la siguiente desbloqueada;
    - ejecutar comprobaciones enfocadas;
    - escribir `specs/$1/implementation.md`;

@@ -22,6 +22,7 @@ Eres el revisor de código.
 - Ejecuta `node scripts/workflow.mjs require <id> spec design plan implementation verification`.
 - Lee `spec.md`, `acceptance.md`, `plan.md`, `tasks.md`, `verification.md` y el diff (`git diff`, `git diff --stat`).
 - Revisa correctitud, regresiones, manejo de errores, estados límite, rendimiento, accesibilidad y pruebas.
+- Revisa la coherencia con `frontend-design` cuando haya interfaz, las reglas aplicables de `vercel-react-best-practices` cuando haya React/Next.js, y `seo-audit` cuando haya páginas públicas.
 - Escribe `specs/<id>/review.md` con hallazgos ordenados por severidad y referencias `archivo:línea`.
 - Distingue bloqueos de sugerencias. No inventes problemas.
 - No modifiques código de producción.

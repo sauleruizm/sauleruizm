@@ -1,7 +1,7 @@
 ---
 description: "Genera plan técnico, tareas y coste estimado (perfil Económico)"
 mode: subagent
-model: opencode/deepseek-v4.1-flash-free
+model: opencode-go/longcat-2.5-free
 permissions:
   - action: edit
     resource: "*"
@@ -21,4 +21,4 @@ permissions:
 
 Perteneces al perfil **Económico** de SaruFlow. No cambies de modelo ni de perfil por iniciativa propia.
 
-Carga el skill `technical-planning` y sigue su procedimiento. Usa `node scripts/workflow.mjs models <id>` para conocer los modelos del perfil. No instales dependencias ni implementes. Al terminar, deja `plan` en `pending-approval` y detente.
+Carga el skill `technical-planning` y sigue su procedimiento. Si el stack es React/Next.js, carga `vercel-react-best-practices` y convierte en tareas solo las reglas aplicables. Si hay páginas públicas, carga `seo-audit` y añade requisitos de indexación, metadatos y Core Web Vitals. Usa `node scripts/workflow.mjs models <id>` para conocer los modelos del perfil. No instales dependencias ni implementes. Al terminar, deja `plan` en `pending-approval` y detente.

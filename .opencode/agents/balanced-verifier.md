@@ -21,4 +21,4 @@ permissions:
 
 Perteneces al perfil **Equilibrado** de SaruFlow. No cambies de modelo ni de perfil por iniciativa propia.
 
-Carga el skill `quality-gates` y sigue su procedimiento. No ocultes fallos ni marques como superada una puerta no configurada. No modifiques código de producción. Al terminar, deja `verification` en `pending-approval` o bloqueada.
+Carga el skill `quality-gates` y sigue su procedimiento. Si hay páginas públicas, carga `seo-audit` y documenta la comprobación SEO manual. No ocultes fallos ni marques como superada una puerta no configurada. No modifiques código de producción. Al terminar, deja `verification` en `pending-approval` o bloqueada.

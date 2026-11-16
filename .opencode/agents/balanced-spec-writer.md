@@ -21,4 +21,4 @@ permissions:
 
 Perteneces al perfil **Equilibrado** de SaruFlow. No cambies de modelo ni de perfil por iniciativa propia.
 
-Carga el skill `spec-authoring` y sigue su procedimiento. Escribe `specs/<id>/spec.md` y `specs/<id>/acceptance.md`. No implementes código. Al terminar, deja `spec` en `pending-approval` y detente.
+Carga el skill `spec-authoring` y sigue su procedimiento. Si la historia incluye páginas públicas o contenido indexable, carga `seo-audit` y añade requisitos SEO verificables. Escribe `specs/<id>/spec.md` y `specs/<id>/acceptance.md`. No implementes código. Al terminar, deja `spec` en `pending-approval` y detente.

@@ -7,6 +7,8 @@ La fuente de verdad son los perfiles:
 
 Los perfiles se eligen al iniciar una historia y quedan registrados en `specs/<id>/workflow.json`. Los agentes se generan con `pnpm profiles:generate`; no se editan a mano.
 
+Las skills `frontend-design`, `vercel-react-best-practices` y `seo-audit` son **independientes del perfil**: están disponibles en `balanced`, `economy` y el flujo por defecto. Se cargan según el alcance de la historia, no según el modelo.
+
 ## Perfil equilibrado — OpenCode Go
 
 | Rol | Agente | Modelo | Límite Go |
@@ -21,31 +23,35 @@ Los perfiles se eligen al iniciar una historia y quedan registrados en `specs/<i
 | Seguridad | `balanced-security-reviewer` | `opencode-go/deepseek-v4-pro#high` | 15 USD/mes |
 | PR | `balanced-pr-writer` | `opencode-go/glm-5.3-flash` | 60 USD/mes |
 | Documentación | `balanced-docs-writer` | `opencode-go/glm-5.3-flash` | 60 USD/mes |
-| Tareas pequeñas | `balanced-free-worker` | `opencode/deepseek-v4.1-flash-free` | Gratuito |
+| Tareas pequeñas | `balanced-free-worker` | `opencode-go/beam-free#low` | Gratuito |
 
-## Perfil económico — modelos gratuitos de OpenCode
+## Perfil económico — gratuitos de OpenCode Go
 
 | Rol | Agente | Modelo |
 | --- | --- | --- |
-| Orquestación | `economy-orchestrator` | `opencode/deepseek-v4.1-flash-free` |
-| Especificación | `economy-spec-writer` | `opencode/deepseek-v4.1-flash-free` |
-| Diseño | `economy-designer` | `opencode/nemotron-3.5-super-vl-free` |
-| Plan | `economy-planner` | `opencode/deepseek-v4.1-flash-free` |
-| Implementación | `economy-implementer` | `opencode/deepseek-v4.1-flash-free` |
-| Verificación | `economy-verifier` | `opencode/mimo-v2.6-flash-free` |
-| Revisión | `economy-reviewer` | `opencode/big-pickle` |
-| Seguridad | `economy-security-reviewer` | `opencode/big-pickle` |
-| PR | `economy-pr-writer` | `opencode/mimo-v2.6-flash-free` |
-| Documentación | `economy-docs-writer` | `opencode/mimo-v2.6-flash-free` |
-| Tareas pequeñas | `economy-free-worker` | `opencode/deepseek-v4.1-flash-free` |
+| Orquestación | `economy-orchestrator` | `opencode-go/beam-free#high` |
+| Especificación | `economy-spec-writer` | `opencode-go/longcat-2.5-free` |
+| Diseño | `economy-designer` | `opencode-go/beam-free#high` |
+| Plan | `economy-planner` | `opencode-go/longcat-2.5-free` |
+| Implementación | `economy-implementer` | `opencode-go/beam-free#high` |
+| Verificación | `economy-verifier` | `opencode-go/iceman-contributor-free` |
+| Revisión | `economy-reviewer` | `opencode-go/longcat-2.5-free` |
+| Seguridad | `economy-security-reviewer` | `opencode-go/iceman-contributor-free` |
+| PR | `economy-pr-writer` | `opencode-go/iceman-contributor-free` |
+| Documentación | `economy-docs-writer` | `opencode-go/iceman-contributor-free` |
+| Tareas pequeñas | `economy-free-worker` | `opencode-go/beam-free#low` |
 
 No hay fallback automático a modelos de pago. Si un modelo gratuito no está disponible o la calidad es insuficiente, se detiene y se pide aprobación para cambiar de perfil.
 
+## Flujo por defecto
+
+El flujo por defecto usa la **misma asignación que balanced**. Los agentes genéricos (`orchestrator`, `spec-writer`, etc.) se alinearon con ese perfil para evitar una tercera configuración y mantener cuotas y calidad predecibles. Para una historia concreta, usa `/story.start.balanced` o `/story.start.economy`.
+
 ## Fuera de Go
 
-En los perfiles actuales **no hay modelos de pago fuera de Go**. El perfil `balanced` usa `opencode-go/*` salvo el trabajador gratuito; el perfil `economy` usa solo modelos gratuitos de OpenCode.
+En los perfiles actuales **no hay modelos de pago fuera de Go**. `balanced` y `economy` usan `opencode-go/*`; el flujo por defecto usa balanced. La única excepción opcional es `opencode/nemotron-3.5-super-vl-free` para diseño con visión, que es gratuito pero no pertenece a Go; requiere aprobación explícita.
 
-Si se añade un modelo del proveedor `opencode` (por ejemplo `opencode/gpt-6.1-sol`), debe marcarse como “requiere aprobación explícita” y estimar su coste; no se activa automáticamente.
+Si se añade un modelo de pago del proveedor `opencode` (por ejemplo `opencode/gpt-6.1-sol`), debe marcarse como “requiere aprobación explícita” y estimar su coste; no se activa automáticamente.
 
 ## Precios de referencia
 
@@ -60,6 +66,9 @@ Precios por 1M de tokens, según la documentación de OpenCode Go consultada el 
 | `opencode-go/grok-4.7` | 2,00 USD | 6,00 USD | 15 USD |
 | `opencode-go/gpt-6-luna` | 0,10 USD | 0,50 USD | 15 USD |
 | `opencode-go/glm-5.3-flash` | 0,15 USD | 0,50 USD | 60 USD |
+| `opencode-go/beam-free` | 0 | 0 | Gratuito |
+| `opencode-go/longcat-2.5-free` | 0 | 0 | Gratuito |
+| `opencode-go/iceman-contributor-free` | 0 | 0 | Gratuito |
 
 Los límites son cuotas de consumo incluidas en la suscripción Go de 10 USD/mes; no son un cargo adicional automático. El consumo extra solo se activa con aprobación.
 

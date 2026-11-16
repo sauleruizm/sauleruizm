@@ -10,7 +10,7 @@ Procedimiento:
 2. Ejecuta `node scripts/workflow.mjs models $1` y localiza la fila `pr-writer`.
 3. Lanza el subagente indicado en la columna **Agente** con este encargo:
    - cargar el skill `release-pr`;
-   - escribir `specs/$1/pr.md` con resumen, cambios, pruebas, riesgos, rollback y checklist.
+   - escribir `specs/$1/pr.md` con resumen, cambios, pruebas, evidencia de interfaz, rendimiento React, SEO cuando aplique, riesgos, rollback y checklist.
 4. Revisa el borrador y muestra resumen, pruebas, riesgos y checklist.
 5. Identifica la rama base real (por ejemplo `main`) y la rama actual.
 6. Ejecuta `node scripts/workflow.mjs set $1 pr pending-approval`.

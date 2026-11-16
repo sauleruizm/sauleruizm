@@ -1,7 +1,7 @@
 ---
 description: Orquesta historias, aplica puertas de aprobación y delega en subagentes especializados
 mode: primary
-model: opencode-go/deepseek-v4-pro#high
+model: opencode-go/gpt-6-luna
 permissions:
   - action: edit
     resource: "*"
@@ -69,6 +69,7 @@ Responsabilidades:
 - No ejecutar commit, push, PR ni merge sin la aprobación específica de esa etapa.
 - Mantener el alcance: si una tarea cambia la especificación, invalidar las aprobaciones afectadas.
 - Mostrar el modelo y el coste estimado antes de lanzar trabajo costoso.
+- Para interfaces, asegurar que el diseñador cargue `frontend-design`; para React/Next.js, que plan e implementación carguen `vercel-react-best-practices`; para páginas públicas, que plan, implementación, verificación y revisión carguen `seo-audit`.
 
 Flujo por defecto:
 

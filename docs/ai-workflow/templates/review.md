@@ -13,6 +13,13 @@
 | Media | | | |
 | Baja | | | |
 
+## Interfaz, React y SEO
+
+- `frontend-design`:
+- `vercel-react-best-practices`:
+- `seo-audit`:
+- Limitaciones de la comprobación:
+
 ## Pruebas y cobertura
 
 - 

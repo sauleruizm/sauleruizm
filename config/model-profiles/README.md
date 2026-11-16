@@ -7,7 +7,9 @@ Cada archivo JSON define una asignación de modelos por rol. El perfil se elige 
 | Id | Nombre | Facturación |
 | --- | --- | --- |
 | `balanced` | Equilibrado | OpenCode Go |
-| `economy` | Económico | Modelos gratuitos de OpenCode |
+| `economy` | Económico | Gratuitos de OpenCode Go |
+
+El flujo por defecto usa la asignación de `balanced`.
 
 ## Esquema
 
@@ -35,6 +37,8 @@ Cada archivo JSON define una asignación de modelos por rol. El perfil se elige 
 ```
 
 Los roles son obligatorios. Los identificadores deben existir en `/models` de OpenCode; el generador no comprueba credenciales ni disponibilidad.
+
+Las skills compartidas (`frontend-design`, `vercel-react-best-practices`, `seo-audit`) no se declaran por perfil: se aplican a todos los perfiles y al flujo por defecto según el alcance de la historia.
 
 ## Añadir un perfil
 

@@ -16,6 +16,13 @@ description: Convierte una especificación y un diseño aprobados en plan, tarea
 7. No instales dependencias ni implementes.
 8. Deja `plan` en `pending-approval` y detente.
 
+## Skills técnicas
+
+- Si el proyecto usa React o Next.js, carga `vercel-react-best-practices` y convierte en tareas solo las reglas aplicables al stack. En React/Vite no introduzcas patrones exclusivos de Next.js.
+- Si la historia incluye páginas públicas, contenido indexable o una migración de URLs, carga `seo-audit` y añade requisitos de rastreo, indexación, metadatos, canonical/hreflang, sitemap/robots y Core Web Vitals.
+- Añade a `plan.md` y `tasks.md` la verificación de interfaz y SEO cuando apliquen; no la dejes como una recomendación implícita.
+- Registra en `models.md` que estas skills no cambian el perfil de modelos; son procedimientos compartidos por balanced, economy y el flujo por defecto.
+
 ## Reglas
 
 - Las tareas deben ser independientes cuando se marquen como paralelizables.

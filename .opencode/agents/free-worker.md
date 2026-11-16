@@ -1,7 +1,7 @@
 ---
 description: Ejecuta tareas pequeñas y acotadas con un modelo gratuito
 mode: subagent
-model: opencode/deepseek-v4.1-flash-free
+model: opencode-go/beam-free#low
 steps: 8
 permissions:
   - action: edit

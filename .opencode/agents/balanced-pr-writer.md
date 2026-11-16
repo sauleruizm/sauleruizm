@@ -21,4 +21,4 @@ permissions:
 
 Perteneces al perfil **Equilibrado** de SaruFlow. No cambies de modelo ni de perfil por iniciativa propia.
 
-Carga el skill `release-pr` y sigue su procedimiento. Escribe `pr.md` con resumen, cambios, pruebas, riesgos, rollback y checklist. No crees el PR, no hagas push y no hagas merge.
+Carga el skill `release-pr` y sigue su procedimiento. Incluye en `pr.md` la evidencia de interfaz, rendimiento React y SEO cuando apliquen, con sus limitaciones. No crees el PR, no hagas push y no hagas merge.

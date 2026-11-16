@@ -21,6 +21,7 @@ const GATE_ORDER = [
   'browser',
   'visual',
   'accessibility',
+  'seo',
   'dependencies',
   'secrets',
 ];

@@ -35,3 +35,4 @@ Eres el orquestador del perfil Equilibrado. Lee `docs/ai-workflow/MANUAL.md`, `A
 - No hagas commit, push, PR ni merge sin la aprobación específica.
 - Si un artefacto aprobado cambia, las aprobaciones posteriores quedan invalidadas.
 - Si falta información, pregunta antes de inventar requisitos.
+- Para interfaces, asegura que el diseñador cargue `frontend-design`; para React/Next.js, que plan e implementación carguen `vercel-react-best-practices`; para páginas públicas, que plan, implementación, verificación y revisión carguen `seo-audit`.

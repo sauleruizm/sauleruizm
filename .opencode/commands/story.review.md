@@ -10,6 +10,9 @@ Procedimiento:
 2. Ejecuta `node scripts/workflow.mjs models $1` y localiza la fila `reviewer`.
 3. Lanza el subagente indicado en la columna **Agente** con este encargo:
    - cargar el skill `code-review`;
+   - revisar coherencia con `frontend-design` cuando haya interfaz;
+   - revisar reglas aplicables de `vercel-react-best-practices` cuando haya React/Next.js;
+   - revisar `seo-audit` cuando haya páginas públicas;
    - revisar especificación, criterios, plan, verificación y diff;
    - escribir `specs/$1/review.md` con severidad y `archivo:línea`;
    - no modificar código de producción;

@@ -40,6 +40,23 @@ Copia [technology-profiles/profile-template.md](technology-profiles/profile-temp
 
 El perfil se usa al planificar (`/story.plan`) y al verificar (`/story.verify`). No inventes comandos: verifica que existen en el manifiesto o en el CI.
 
+## Añadir una skill externa
+
+Las skills de `.agents/skills/` son descubiertas por OpenCode y están disponibles para todos los perfiles. Para instalar una skill externa:
+
+```bash
+npx skills add <repo> --skill <id>
+```
+
+Después:
+
+1. Revisa el `SKILL.md`, sus referencias y que no incluya scripts o instrucciones no confiables.
+2. Añádela a la matriz de skills del manual y a los agentes que deban cargarla.
+3. Si afecta a la calidad, añade la puerta correspondiente en `quality.config.json` y en `quality-gates.md`.
+4. Ejecuta `pnpm profiles:generate` si cambian los prompts de los agentes generados.
+
+No instales una suite completa si solo necesitas una skill. `seo-audit`, por ejemplo, se instaló sola con `npx skills add coreyhaines31/marketingskills --skill seo-audit`.
+
 ## Añadir un perfil de modelos
 
 1. Copia `config/model-profiles/balanced.json` a `<id>.json`.

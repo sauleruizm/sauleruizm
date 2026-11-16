@@ -22,6 +22,9 @@ const ROLES = [
   'free-worker',
 ];
 const FREE_MODELS = new Set([
+  'opencode-go/beam-free',
+  'opencode-go/iceman-contributor-free',
+  'opencode-go/longcat-2.5-free',
   'opencode/deepseek-v4.1-flash-free',
   'opencode/mimo-v2.6-flash-free',
   'opencode/nemotron-3.5-super-vl-free',
@@ -56,10 +59,22 @@ test('el perfil económico usa solo modelos gratuitos', () => {
   const economy = profiles().find((profile) => profile.id === 'economy');
   assert.ok(economy, 'Falta el perfil economy');
   for (const role of ROLES) {
+    const base = economy.models[role].split('#')[0];
     assert.ok(
-      FREE_MODELS.has(economy.models[role]),
+      FREE_MODELS.has(base),
       `${role} usa un modelo no gratuito: ${economy.models[role]}`,
     );
+  }
+});
+
+test('el flujo por defecto usa la misma asignación que balanced', () => {
+  const balanced = profiles().find((profile) => profile.id === 'balanced');
+  assert.ok(balanced, 'Falta el perfil balanced');
+  for (const role of ROLES) {
+    const path = join(ROOT, '.opencode/agents', `${role}.md`);
+    const text = readFileSync(path, 'utf8');
+    const model = text.match(/^model:\s*(.+)$/m)?.[1]?.trim();
+    assert.equal(model, balanced.models[role], `${role} no coincide con balanced`);
   }
 });
 

@@ -1,7 +1,7 @@
 ---
 description: "Mantiene documentación, perfiles y skills de SaruFlow (perfil Económico)"
 mode: subagent
-model: opencode/mimo-v2.6-flash-free
+model: opencode-go/iceman-contributor-free
 permissions:
   - action: edit
     resource: "*"

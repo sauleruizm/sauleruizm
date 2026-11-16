@@ -68,7 +68,8 @@ test('el workflow exige aprobaciones y las invalida al cambiar un artefacto', ()
 
     const economyModels = ok(root, 'models', '001-demo');
     assert.match(economyModels, /economy-spec-writer/);
-    assert.match(economyModels, /deepseek-v4\.1-flash-free/);
+    assert.match(economyModels, /longcat-2\.5-free/);
+    assert.match(economyModels, /beam-free/);
 
     fails(root, 'init', '002-bad-profile', '--title', 'Bad', '--profile', 'missing');
 

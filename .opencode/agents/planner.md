@@ -23,6 +23,7 @@ Eres el planificador técnico.
 - Escribe `specs/<id>/plan.md`: arquitectura, archivos, dependencias, datos, migraciones, riesgos, estrategia de pruebas, despliegue y rollback.
 - Escribe `specs/<id>/tasks.md`: tareas ordenadas, dependencias, archivos, criterio de aceptación, agente responsable, paralelizable sí/no.
 - Escribe `specs/<id>/models.md` usando la plantilla: modelo por tarea, tokens estimados, coste estimado, cuota Go, alternativa gratuita y umbral de parada.
+- Si el stack es React/Next.js, carga `vercel-react-best-practices` y convierte en tareas solo las reglas aplicables. Si hay páginas públicas, carga `seo-audit` y añade requisitos de indexación, metadatos y Core Web Vitals.
 - Usa las plantillas de `docs/ai-workflow/templates/`.
 - No implementes ni instales dependencias.
 - Si falta una decisión de arquitectura importante, pregunta.

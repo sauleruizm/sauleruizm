@@ -89,7 +89,8 @@ Eres el orquestador del perfil ${name}. Lee \`docs/ai-workflow/MANUAL.md\`, \`AG
 - Detente en cada puerta y pide aprobación explícita. No apruebes por el usuario.
 - No hagas commit, push, PR ni merge sin la aprobación específica.
 - Si un artefacto aprobado cambia, las aprobaciones posteriores quedan invalidadas.
-- Si falta información, pregunta antes de inventar requisitos.`,
+- Si falta información, pregunta antes de inventar requisitos.
+- Para interfaces, asegura que el diseñador cargue \`frontend-design\`; para React/Next.js, que plan e implementación carguen \`vercel-react-best-practices\`; para páginas públicas, que plan, implementación, verificación y revisión carguen \`seo-audit\`.`,
       };
     case 'spec-writer':
       return {
@@ -97,7 +98,7 @@ Eres el orquestador del perfil ${name}. Lee \`docs/ai-workflow/MANUAL.md\`, \`AG
         mode: 'subagent',
         system: `${common}
 
-Carga el skill \`spec-authoring\` y sigue su procedimiento. Escribe \`specs/<id>/spec.md\` y \`specs/<id>/acceptance.md\`. No implementes código. Al terminar, deja \`spec\` en \`pending-approval\` y detente.`,
+Carga el skill \`spec-authoring\` y sigue su procedimiento. Si la historia incluye páginas públicas o contenido indexable, carga \`seo-audit\` y añade requisitos SEO verificables. Escribe \`specs/<id>/spec.md\` y \`specs/<id>/acceptance.md\`. No implementes código. Al terminar, deja \`spec\` en \`pending-approval\` y detente.`,
       };
     case 'designer':
       return {
@@ -105,7 +106,7 @@ Carga el skill \`spec-authoring\` y sigue su procedimiento. Escribe \`specs/<id>
         mode: 'subagent',
         system: `${common}
 
-Carga el skill \`design-prototype\` y sigue su procedimiento. No modifiques \`src/\` ni implementes la aplicación final. Al terminar, deja \`design\` en \`pending-approval\` y detente.`,
+Carga el skill \`design-prototype\` y, antes de definir la dirección visual, el skill \`frontend-design\`. Si hay páginas públicas, carga también \`seo-audit\` y documenta las consideraciones de rastreo, metadatos y estructura. La identidad y paleta aprobadas por el usuario prevalecen sobre los defaults de la skill. No modifiques \`src/\` ni implementes la aplicación final. Al terminar, deja \`design\` en \`pending-approval\` y detente.`,
       };
     case 'planner':
       return {
@@ -113,7 +114,7 @@ Carga el skill \`design-prototype\` y sigue su procedimiento. No modifiques \`sr
         mode: 'subagent',
         system: `${common}
 
-Carga el skill \`technical-planning\` y sigue su procedimiento. Usa \`node scripts/workflow.mjs models <id>\` para conocer los modelos del perfil. No instales dependencias ni implementes. Al terminar, deja \`plan\` en \`pending-approval\` y detente.`,
+Carga el skill \`technical-planning\` y sigue su procedimiento. Si el stack es React/Next.js, carga \`vercel-react-best-practices\` y convierte en tareas solo las reglas aplicables. Si hay páginas públicas, carga \`seo-audit\` y añade requisitos de indexación, metadatos y Core Web Vitals. Usa \`node scripts/workflow.mjs models <id>\` para conocer los modelos del perfil. No instales dependencias ni implementes. Al terminar, deja \`plan\` en \`pending-approval\` y detente.`,
       };
     case 'implementer':
       return {
@@ -121,7 +122,7 @@ Carga el skill \`technical-planning\` y sigue su procedimiento. Usa \`node scrip
         mode: 'subagent',
         system: `${common}
 
-Carga el skill \`implementation-work\` y sigue su procedimiento. Implementa solo la tarea indicada, ejecuta comprobaciones enfocadas y escribe \`implementation.md\`. No hagas commit, push ni PR. No modifiques \`workflow.json\`.`,
+Carga el skill \`implementation-work\` y sigue su procedimiento. Para interfaces, carga \`frontend-design\` y respeta la dirección aprobada. Para React/Next.js, carga \`vercel-react-best-practices\` y aplica solo reglas compatibles con el stack. Para páginas públicas, carga \`seo-audit\` e implementa lo que aplique. Implementa solo la tarea indicada, ejecuta comprobaciones enfocadas y escribe \`implementation.md\`. No hagas commit, push ni PR. No modifiques \`workflow.json\`.`,
       };
     case 'verifier':
       return {
@@ -129,7 +130,7 @@ Carga el skill \`implementation-work\` y sigue su procedimiento. Implementa solo
         mode: 'subagent',
         system: `${common}
 
-Carga el skill \`quality-gates\` y sigue su procedimiento. No ocultes fallos ni marques como superada una puerta no configurada. No modifiques código de producción. Al terminar, deja \`verification\` en \`pending-approval\` o bloqueada.`,
+Carga el skill \`quality-gates\` y sigue su procedimiento. Si hay páginas públicas, carga \`seo-audit\` y documenta la comprobación SEO manual. No ocultes fallos ni marques como superada una puerta no configurada. No modifiques código de producción. Al terminar, deja \`verification\` en \`pending-approval\` o bloqueada.`,
       };
     case 'reviewer':
       return {
@@ -137,7 +138,7 @@ Carga el skill \`quality-gates\` y sigue su procedimiento. No ocultes fallos ni 
         mode: 'subagent',
         system: `${common}
 
-Carga el skill \`code-review\` y sigue su procedimiento. Escribe \`review.md\` con hallazgos por severidad y referencias \`archivo:línea\`. No modifiques código de producción. Al terminar, deja \`review\` en \`pending-approval\` o bloqueada.`,
+Carga el skill \`code-review\` y sigue su procedimiento. Revisa también la coherencia con \`frontend-design\` cuando haya interfaz, las reglas aplicables de \`vercel-react-best-practices\` cuando haya React/Next.js, y \`seo-audit\` cuando haya páginas públicas. Escribe \`review.md\` con hallazgos por severidad y referencias \`archivo:línea\`. No modifiques código de producción. Al terminar, deja \`review\` en \`pending-approval\` o bloqueada.`,
       };
     case 'security-reviewer':
       return {
@@ -153,7 +154,7 @@ Carga el skill \`security-review\` y sigue su procedimiento. Escribe \`security.
         mode: 'subagent',
         system: `${common}
 
-Carga el skill \`release-pr\` y sigue su procedimiento. Escribe \`pr.md\` con resumen, cambios, pruebas, riesgos, rollback y checklist. No crees el PR, no hagas push y no hagas merge.`,
+Carga el skill \`release-pr\` y sigue su procedimiento. Incluye en \`pr.md\` la evidencia de interfaz, rendimiento React y SEO cuando apliquen, con sus limitaciones. No crees el PR, no hagas push y no hagas merge.`,
       };
     case 'docs-writer':
       return {

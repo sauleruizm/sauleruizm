@@ -18,6 +18,20 @@ description: Ejecuta build, lint, tests, comparación visual, accesibilidad, dep
 4. Si una puerta requerida falla, deja la verificación bloqueada. No la marques como aprobada.
 5. Si una puerta no está configurada, escribe **no configurada**, no “OK”.
 
+## SEO
+
+La puerta `seo` no tiene un comando automático por defecto. Cuando la historia incluya páginas públicas o contenido indexable, carga `seo-audit` y revisa manualmente:
+
+- Título y meta description únicos.
+- Un H1 y jerarquía de encabezados.
+- Canonical, hreflang y consistencia de URL.
+- Datos estructurados; renderiza la página antes de concluir que faltan.
+- Robots, sitemap y enlaces internos.
+- Alt de imágenes, formatos y carga.
+- Core Web Vitals cuando haya navegador o PageSpeed Insights disponible.
+
+Registra `seo` como `not-configured` si no se ejecutó una comprobación automática. No lo cuentes como aprobado y no prometas posiciones de ranking.
+
 ## Reglas
 
 - No ocultes fallos ni reduces el nivel de severidad para pasar.

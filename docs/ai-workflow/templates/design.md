@@ -3,6 +3,12 @@
 **Historia:** [ID]  
 **Estado:** Borrador para aprobación
 
+## Skills aplicadas
+
+- `frontend-design`:
+- `seo-audit` (si hay páginas públicas):
+- Decisiones que prevalecen sobre los defaults de la skill:
+
 ## Dirección
 
 - Concepto:

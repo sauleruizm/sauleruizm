@@ -14,6 +14,7 @@
 | Navegador | | |
 | Visual | | |
 | Accesibilidad | | |
+| SEO | | |
 | Dependencias | | |
 | Secretos | | |
 
@@ -30,6 +31,9 @@
 | Responsive | | |
 | Idioma | | |
 | Modal | | |
+| Interfaz / frontend-design | | |
+| Rendimiento React | | |
+| SEO (títulos, canonical, schema, sitemap) | | |
 
 ## Puertas no configuradas
 

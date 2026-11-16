@@ -17,6 +17,14 @@ description: Implementa una tarea aprobada con alcance acotado y sin commit
 8. Actualiza el estado de la tarea en `tasks.md`.
 9. `node scripts/workflow.mjs set <id> implementation done` o `blocked` con motivo.
 
+## Skills de interfaz y SEO
+
+- Para trabajo de interfaz, carga `frontend-design` y respeta la dirección y tokens aprobados en `design/design.md`. No inventes una dirección nueva.
+- Para React o Next.js, carga `vercel-react-best-practices` y aplica solo las reglas compatibles con el stack. No introduzcas Next.js en un proyecto Vite.
+- Para páginas públicas, carga `seo-audit` e implementa lo que aplique: título y meta description, un H1 claro, canonical/hreflang, datos estructurados, alt de imágenes, enlaces internos, robots y sitemap.
+- No afirmes que una página está optimizada para SEO solo porque se añadieron etiquetas; registra qué se comprobó y qué queda pendiente.
+- Anota en `implementation.md` qué skills se cargaron y qué reglas se omitieron por no aplicar.
+
 ## Reglas
 
 - No hagas commit, push ni PR.

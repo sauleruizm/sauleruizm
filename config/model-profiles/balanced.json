@@ -14,7 +14,7 @@
     "security-reviewer": "opencode-go/deepseek-v4-pro#high",
     "pr-writer": "opencode-go/glm-5.3-flash",
     "docs-writer": "opencode-go/glm-5.3-flash",
-    "free-worker": "opencode/deepseek-v4.1-flash-free"
+    "free-worker": "opencode-go/beam-free#low"
   },
   "notes": [
     "Cada historia debe estimar tokens y coste en specs/<id>/models.md.",

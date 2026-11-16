@@ -71,7 +71,9 @@ También están disponibles los comandos nativos de Spec Kit: `/speckit.constitu
 | Perfil | Archivo | Facturación |
 | --- | --- | --- |
 | `balanced` | `config/model-profiles/balanced.json` | OpenCode Go |
-| `economy` | `config/model-profiles/economy.json` | Modelos gratuitos de OpenCode |
+| `economy` | `config/model-profiles/economy.json` | Gratuitos de OpenCode Go |
+
+El flujo por defecto usa la asignación de `balanced`; no mantiene un tercer conjunto de modelos.
 
 No edites los agentes generados. Cambia el JSON y ejecuta:
 
@@ -91,6 +93,18 @@ Puertas: `spec`, `design`, `plan`, `verification`, `review`, `security`, `commit
 - El agente no aprueba por sí mismo: `/story.approve` pide confirmación y el shell vuelve a pedir permiso.
 
 Detalle: [approval-policy.md](approval-policy.md).
+
+## Skills compartidas
+
+Disponibles en `balanced`, `economy` y el flujo por defecto:
+
+| Skill | Uso |
+| --- | --- |
+| `frontend-design` | Dirección visual e implementación de interfaces |
+| `vercel-react-best-practices` | Rendimiento en React/Next.js |
+| `seo-audit` | Auditoría SEO técnica y on-page |
+
+Se cargan de forma condicional según el alcance. La identidad aprobada por el usuario prevalece sobre los defaults de `frontend-design`; las reglas de Next.js no se aplican a React/Vite. `seo-audit` se instaló sola: las skills relacionadas que menciona no están disponibles salvo que se instalen aparte. Ver [MANUAL.md](MANUAL.md#skills-de-interfaz-react-y-seo).
 
 ## Calidad
 

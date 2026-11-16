@@ -6,6 +6,7 @@
     "browser": null,
     "visual": null,
     "accessibility": null,
+    "seo": null,
     "dependencies": "pnpm audit --audit-level=high",
     "secrets": null
   },
