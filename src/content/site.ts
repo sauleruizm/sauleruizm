@@ -5,12 +5,18 @@ export interface TerminalLine {
   output: string;
 }
 
+export interface ProjectCta {
+  label: string;
+  href?: string;
+}
+
 export interface ProjectItem {
   name: string;
   category: string;
   description: string;
   tags: string[];
   status: string;
+  cta?: ProjectCta;
 }
 
 export interface ProductItem {
@@ -170,12 +176,13 @@ export const siteContent: Record<Lang, SiteContent> = {
         'Nombres, datos y resultados son ficticios. Este prototipo sirve para validar la dirección visual.',
       items: [
         {
-          name: 'Orbit Notes',
-          category: 'App de notas',
+          name: 'Registro Vial',
+          category: 'Registro de accidentes',
           description:
-            'Un espacio de escritura con Markdown, búsqueda instantánea y sincronización offline.',
-          tags: ['React', 'TypeScript', 'IndexedDB'],
+            'Registra ubicación, participantes, vehículos y evidencias de un accidente de tránsito en un flujo guiado.',
+          tags: [],
           status: 'En desarrollo',
+          cta: { label: 'Próximamente' },
         },
         {
           name: 'Pulseboard',
@@ -339,12 +346,13 @@ export const siteContent: Record<Lang, SiteContent> = {
         'Names, data and results are fictional. This prototype is for validating the visual direction.',
       items: [
         {
-          name: 'Orbit Notes',
-          category: 'Notes app',
+          name: 'Registro Vial',
+          category: 'Accident reporting',
           description:
-            'A writing space with Markdown, instant search and offline sync.',
-          tags: ['React', 'TypeScript', 'IndexedDB'],
+            'Capture location, parties, vehicles and evidence from a traffic accident in a guided flow.',
+          tags: [],
           status: 'In progress',
+          cta: { label: 'Coming soon' },
         },
         {
           name: 'Pulseboard',

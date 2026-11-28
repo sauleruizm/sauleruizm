@@ -57,6 +57,41 @@ test('cambiar de perfil invalida un plan ya aprobado', () => {
   }
 });
 
+test('permite reaprobar una etapa cuyo propio artefacto quedó stale', () => {
+  const root = mkdtempSync(join(tmpdir(), 'saru-reapprove-'));
+  try {
+    ok(root, 'init', '003-reapprove', '--title', 'Reapproval', '--profile', 'balanced');
+    write(root, 'specs/003-reapprove/spec.md', '# Spec\n');
+    write(root, 'specs/003-reapprove/acceptance.md', '# Acceptance\n');
+    ok(root, 'set', '003-reapprove', 'spec', 'pending-approval');
+    ok(root, 'approve', '003-reapprove', 'spec', '--by', 'saru', '--note', 'Spec');
+
+    write(root, 'specs/003-reapprove/design/design.md', '# Design\n');
+    ok(root, 'set', '003-reapprove', 'design', 'pending-approval');
+    ok(root, 'approve', '003-reapprove', 'design', '--by', 'saru', '--note', 'Design');
+
+    write(root, 'specs/003-reapprove/plan.md', '# Plan v1\n');
+    write(root, 'specs/003-reapprove/tasks.md', '# Tasks v1\n');
+    write(root, 'specs/003-reapprove/models.md', '# Models\n');
+    ok(root, 'set', '003-reapprove', 'plan', 'pending-approval');
+    ok(root, 'approve', '003-reapprove', 'plan', '--by', 'saru', '--note', 'Plan v1');
+
+    appendFileSync(join(root, 'specs/003-reapprove/tasks.md'), '\nT1 done.\n');
+    const staleStatus = ok(root, 'status', '003-reapprove');
+    assert.match(staleStatus, /plan\s+changes-requested.*STALE/);
+
+    ok(root, 'set', '003-reapprove', 'plan', 'pending-approval');
+    ok(root, 'approve', '003-reapprove', 'plan', '--by', 'saru', '--note', 'Plan revalidado');
+
+    const check = ok(root, 'check', '003-reapprove');
+    assert.match(check, /no tiene aprobaciones obsoletas/);
+    const status = ok(root, 'status', '003-reapprove');
+    assert.match(status, /plan\s+approved/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test('el workflow exige aprobaciones y las invalida al cambiar un artefacto', () => {
   const root = mkdtempSync(join(tmpdir(), 'saru-workflow-'));
   try {

@@ -2,6 +2,18 @@ import { siteContent } from '../../../content/site';
 import { usePreferences } from '../../../hooks/usePreferences';
 import styles from './Projects.module.css';
 
+function isSafeExternalHref(value: string | undefined): boolean {
+  if (!value) return false;
+  const trimmed = value.trim();
+  if (!trimmed) return false;
+  try {
+    const url = new URL(trimmed);
+    return url.protocol === 'https:' && Boolean(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
 export const Projects = () => {
   const { lang } = usePreferences();
   const content = siteContent[lang].projects;
@@ -20,26 +32,56 @@ export const Projects = () => {
         </header>
 
         <div className={styles.grid}>
-          {content.items.map((project, index) => (
-            <article className={styles.card} key={project.name}>
-              <div className={styles.cardTop}>
-                <span className={styles.index} aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span className={styles.status}>{project.status}</span>
-              </div>
+          {content.items.map((project, index) => {
+            const hasSafeHref = isSafeExternalHref(project.cta?.href);
 
-              <p className={styles.category}>{project.category}</p>
-              <h3 className={styles.name}>{project.name}</h3>
-              <p className={styles.description}>{project.description}</p>
+            return (
+              <article className={styles.card} key={project.name}>
+                <div className={styles.cardTop}>
+                  <span className={styles.index} aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className={styles.status}>{project.status}</span>
+                </div>
 
-              <ul className={styles.tags}>
-                {project.tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
+                <p className={styles.category}>{project.category}</p>
+                <h3 className={styles.name}>{project.name}</h3>
+                <p className={styles.description}>{project.description}</p>
+
+                {project.tags.length > 0 ? (
+                  <ul className={styles.tags}>
+                    {project.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                ) : null}
+
+                {project.cta ? (
+                  hasSafeHref ? (
+                    <a
+                      className={styles.ctaLink}
+                      href={project.cta.href?.trim()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className={styles.ctaRule} aria-hidden="true" />
+                      {project.cta.label}
+                      <span className={styles.visuallyHidden}>
+                        {lang === 'ES'
+                          ? ' (se abre en una pestaña nueva)'
+                          : ' (opens in a new tab)'}
+                      </span>
+                    </a>
+                  ) : (
+                    <p className={styles.ctaForthcoming}>
+                      <span className={styles.ctaRule} aria-hidden="true" />
+                      {project.cta.label}
+                    </p>
+                  )
+                ) : null}
+              </article>
+            );
+          })}
         </div>
 
         <p className={styles.demoNote}>{content.demoNote}</p>

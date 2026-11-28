@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0B0F19" />
+    <meta
+      name="description"
+      content="Prototipo de diseño, no el sitio público. Revisa la tarjeta Registro Vial y el CTA Próximamente."
+    />
+    <title>Prototipo · Registro Vial — saru</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --space-md: 16px;
+        --space-lg: 24px;
+        --max-width: 1120px;
+        --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+        --font-mono: "Fira Code", "Cascadia Code", ui-monospace, SFMono-Regular, monospace;
+        --font-heading: "Segoe UI", system-ui, -apple-system, sans-serif;
+        --bg-primary: #0b0f19;
+        --bg-card: #1f2937;
+        --bg-card-strong: #111827;
+        --text-primary: #f3f4f6;
+        --text-secondary: #a7b0c0;
+        --text-muted: #6b7280;
+        --text-inverse: #04120d;
+        --color-accent: #10b981;
+        --color-accent-hover: #34d399;
+        --color-accent-border: rgba(16, 185, 129, 0.32);
+        --border-color: #273244;
+        --border-light: #1b2536;
+        --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+        --radius-lg: 16px;
+        --transition: 180ms ease;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        background: var(--bg-primary);
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100svh;
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text-primary);
+        background-color: var(--bg-primary);
+        background-image:
+          radial-gradient(ellipse 60% 45% at 12% -8%, rgba(16, 185, 129, 0.11), transparent 60%),
+          radial-gradient(ellipse 55% 40% at 92% 2%, rgba(99, 102, 241, 0.08), transparent 60%);
+        background-attachment: fixed;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        background: none;
+        border: none;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 3px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .skip {
+        position: absolute;
+        left: 16px;
+        top: 8px;
+        z-index: 3;
+        padding: 8px 12px;
+        color: var(--text-inverse);
+        background: var(--color-accent);
+        border-radius: 8px;
+        transform: translateY(-140%);
+      }
+
+      .skip:focus {
+        transform: none;
+      }
+
+      .review {
+        width: min(1120px, calc(100% - 48px));
+        margin: 28px auto 0;
+        padding: 22px 22px 18px;
+        background: rgba(15, 21, 36, 0.88);
+        border: 1px dashed var(--border-color);
+        border-radius: 16px;
+      }
+
+      .review-kicker {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--color-accent);
+      }
+
+      .review h1 {
+        margin-top: 6px;
+        font-family: var(--font-heading);
+        font-size: clamp(1.5rem, 2.4vw, 1.85rem);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+      }
+
+      .review-lead {
+        max-width: 68ch;
+        margin-top: 8px;
+        color: var(--text-secondary);
+        font-size: 0.9375rem;
+      }
+
+      .controls {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 18px;
+      }
+
+      .control {
+        min-width: 0;
+        padding: 12px;
+        border: 1px solid var(--border-light);
+        border-radius: 12px;
+      }
+
+      .control legend,
+      .control-label {
+        margin-bottom: 8px;
+        font-size: 0.8125rem;
+        color: var(--text-primary);
+      }
+
+      .choice-row,
+      .lang-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .choice,
+      .lang-row button,
+      .layout-row button {
+        min-height: 32px;
+        padding: 4px 10px;
+        color: var(--text-secondary);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border-color);
+        border-radius: 999px;
+      }
+
+      .choice:has(input:checked),
+      .lang-row button[aria-pressed="true"],
+      .layout-row button[aria-pressed="true"] {
+        color: var(--text-inverse);
+        background: var(--color-accent);
+        border-color: var(--color-accent);
+      }
+
+      .choice {
+        position: relative;
+      }
+
+      .choice input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .choice:focus-within {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 3px;
+      }
+
+      .choice input:focus {
+        outline: none;
+      }
+
+      .unsafe-row {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 10px;
+        color: var(--text-muted);
+        font-size: 0.8125rem;
+      }
+
+      .unsafe-row select {
+        width: 100%;
+        min-height: 32px;
+        padding: 4px 8px;
+        background: #0b0f19;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+      }
+
+      .unsafe-row select:disabled {
+        opacity: 0.55;
+      }
+
+      .inspector {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border-light);
+      }
+
+      .inspector h2 {
+        font-size: 0.9375rem;
+        font-weight: 600;
+      }
+
+      .inspector p {
+        margin-top: 4px;
+        color: var(--text-secondary);
+        font-size: 0.8125rem;
+      }
+
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .fact {
+        min-width: 0;
+        padding: 8px 10px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border-light);
+        border-radius: 8px;
+      }
+
+      .fact span {
+        display: block;
+        color: var(--text-muted);
+        font-size: 0.6875rem;
+      }
+
+      .fact strong {
+        display: block;
+        margin-top: 2px;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+      }
+
+      .markup {
+        margin-top: 10px;
+        padding: 10px 12px;
+        overflow-x: auto;
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        background: #0b0f19;
+        border-radius: 8px;
+      }
+
+      .stage {
+        width: min(var(--max-width), calc(100% - 48px));
+        margin: 8px auto 48px;
+      }
+
+      .stage[data-layout="three"] {
+        max-width: 1120px;
+      }
+
+      .stage[data-layout="two"] {
+        max-width: 920px;
+      }
+
+      .stage[data-layout="one"] {
+        max-width: 420px;
+      }
+
+      .section {
+        padding: clamp(64px, 9vw, 104px) var(--space-lg) 0;
+        border-top: 1px solid rgba(39, 50, 68, 0.5);
+      }
+
+      .inner {
+        width: min(var(--max-width), 100%);
+        margin: 0 auto;
+      }
+
+      .header {
+        margin-bottom: 40px;
+      }
+
+      .eyebrow {
+        margin-bottom: 12px;
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--color-accent);
+      }
+
+      .heading-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+        gap: 32px;
+        align-items: end;
+      }
+
+      .title {
+        font-family: var(--font-heading);
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 600;
+        line-height: 1.04;
+        letter-spacing: -0.045em;
+      }
+
+      .intro {
+        max-width: 46ch;
+        font-size: 0.9375rem;
+        line-height: 1.72;
+        color: var(--text-secondary);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        padding: 26px;
+        overflow: hidden;
+        background: linear-gradient(180deg, rgba(31, 41, 55, 0.62), rgba(17, 24, 39, 0.52));
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
+        transition:
+          transform var(--transition),
+          border-color var(--transition),
+          box-shadow var(--transition);
+      }
+
+      .card::before {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 1px;
+        content: "";
+        background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+        opacity: 0;
+        transition: opacity var(--transition);
+      }
+
+      .card::after {
+        position: absolute;
+        top: -90px;
+        right: -70px;
+        width: 190px;
+        height: 190px;
+        content: "";
+        background: radial-gradient(circle, rgba(16, 185, 129, 0.12), transparent 68%);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--transition);
+      }
+
+      .card:hover {
+        border-color: var(--color-accent-border);
+        box-shadow: var(--shadow-md);
+        transform: translateY(-4px);
+      }
+
+      .card:hover::before,
+      .card:hover::after {
+        opacity: 1;
+      }
+
+      .card > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 30px;
+      }
+
+      .index {
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        color: var(--text-muted);
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 8px;
+        font-family: var(--font-mono);
+        font-size: 0.625rem;
+        letter-spacing: 0.03em;
+        color: var(--text-secondary);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border-color);
+        border-radius: 999px;
+      }
+
+      .status::before {
+        width: 4px;
+        height: 4px;
+        content: "";
+        background: var(--color-accent);
+        border-radius: 50%;
+      }
+
+      .category {
+        font-family: var(--font-mono);
+        font-size: 0.625rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--color-accent);
+      }
+
+      .name {
+        margin-top: 8px;
+        font-family: var(--font-heading);
+        font-size: 1.375rem;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+      }
+
+      .description {
+        flex: 1;
+        margin-top: 10px;
+        font-size: 0.875rem;
+        line-height: 1.65;
+        color: var(--text-secondary);
+        overflow-wrap: break-word;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 24px;
+      }
+
+      .tags li {
+        padding: 4px 8px;
+        font-family: var(--font-mono);
+        font-size: 0.625rem;
+        color: var(--text-secondary);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border-light);
+        border-radius: 6px;
+      }
+
+      .cta-slot {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 24px;
+        min-width: 0;
+      }
+
+      .cta-slot::before {
+        flex: 0 0 18px;
+        width: 18px;
+        height: 1px;
+        content: "";
+        background: var(--border-color);
+      }
+
+      .cta-forthcoming {
+        color: var(--text-secondary);
+        font-size: 0.8125rem;
+        line-height: 1.4;
+        cursor: default;
+      }
+
+      .cta-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 32px;
+        padding: 4px 2px;
+        color: var(--color-accent);
+        font-size: 0.8125rem;
+        line-height: 1.4;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+        border-radius: 4px;
+        overflow-wrap: anywhere;
+      }
+
+      .cta-link:hover {
+        color: var(--color-accent-hover);
+      }
+
+      .cta-link:visited {
+        color: var(--color-accent);
+      }
+
+      .cta-link svg {
+        flex: 0 0 auto;
+      }
+
+      .demo-note {
+        margin-top: 22px;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      .demo-note::before {
+        margin-right: 6px;
+        content: "//";
+        color: var(--color-accent);
+      }
+
+      .stage[data-layout="two"] .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stage[data-layout="one"] .section {
+        padding-right: var(--space-md);
+        padding-left: var(--space-md);
+      }
+
+      .stage[data-layout="one"] .heading-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .stage[data-layout="one"] .grid {
+        grid-template-columns: 1fr;
+      }
+
+      @media (max-width: 1000px) {
+        .controls,
+        .facts {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .stage[data-layout="auto"] .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 760px) {
+        .review,
+        .stage {
+          width: min(100% - 32px, var(--max-width));
+        }
+
+        .controls,
+        .facts {
+          grid-template-columns: 1fr;
+        }
+
+        .stage[data-layout="auto"] .section {
+          padding-right: var(--space-md);
+          padding-left: var(--space-md);
+        }
+
+        .stage[data-layout="auto"] .heading-row {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+
+        .stage[data-layout="auto"] .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .card,
+        .card::before,
+        .card::after {
+          transition: none;
+        }
+
+        .card:hover {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#proyectos">Saltar al fragmento de la sección</a>
+
+    <header class="review">
+      <p class="review-kicker">Marco de revisión · no forma parte del sitio</p>
+      <h1>Prototipo de diseño: tarjeta Registro Vial</h1>
+      <p class="review-lead">
+        El recuadro de abajo es el fragmento a revisar. Pulseboard, Shipyard y la nota // son
+        contenido de ejemplo ya existente. El enlace a example.com solo aparece en un escenario y
+        no es la aplicación.
+      </p>
+
+      <div class="controls">
+        <div class="control">
+          <p class="control-label" id="lang-label">Idioma del fragmento</p>
+          <div class="lang-row" role="group" aria-labelledby="lang-label">
+            <button type="button" id="lang-es" aria-pressed="true">Español</button>
+            <button type="button" id="lang-en" aria-pressed="false">English</button>
+          </div>
+        </div>
+
+        <fieldset class="control">
+          <legend>Escenario del CTA</legend>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="scenario" value="absent" checked /> Sin href</label>
+            <label class="choice"><input type="radio" name="scenario" value="https" /> href https de ejemplo</label>
+            <label class="choice"><input type="radio" name="scenario" value="empty" /> href vacío</label>
+            <label class="choice"><input type="radio" name="scenario" value="unsafe" /> href no seguro</label>
+          </div>
+          <label class="unsafe-row">
+            Valor rechazado, solo como texto
+            <select id="unsafe-kind" disabled>
+              <option value="javascript:void(0)">javascript:void(0)</option>
+              <option value="mailto:hola@example.com">mailto:hola@example.com</option>
+              <option value="http://example.com/registro-vial">http://example.com/registro-vial</option>
+              <option value="/registro-vial">/registro-vial</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <div class="control">
+          <p class="control-label" id="layout-label">Ancho de la sección</p>
+          <div class="layout-row choice-row" role="group" aria-labelledby="layout-label">
+            <button type="button" data-layout="auto" aria-pressed="true">Automático</button>
+            <button type="button" data-layout="three" aria-pressed="false">3 columnas</button>
+            <button type="button" data-layout="two" aria-pressed="false">2 columnas</button>
+            <button type="button" data-layout="one" aria-pressed="false">1 columna</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="inspector" aria-live="polite">
+        <h2>Contrato del CTA en el fragmento</h2>
+        <p id="inspector-note"></p>
+        <div class="facts" id="facts"></div>
+        <pre class="markup" id="markup"></pre>
+      </div>
+    </header>
+
+    <div class="stage" id="stage" data-layout="auto">
+      <section class="section" id="proyectos" aria-labelledby="projects-title">
+        <div class="inner">
+          <header class="header">
+            <p class="eyebrow" id="eyebrow"></p>
+            <div class="heading-row">
+              <h2 class="title" id="projects-title"></h2>
+              <p class="intro" id="intro"></p>
+            </div>
+          </header>
+          <div class="grid" id="grid"></div>
+          <p class="demo-note" id="demo-note"></p>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const EXAMPLE_HREF = "https://example.com/registro-vial";
+
+      const CONTENT = {
+        ES: {
+          eyebrow: "Proyectos",
+          title: "Trabajo reciente",
+          intro:
+            "Una selección de productos y experimentos donde el detalle importa tanto como la idea.",
+          demoNote:
+            "Nombres, datos y resultados son ficticios. Este prototipo sirve para validar la dirección visual.",
+          newTab: " (se abre en una pestaña nueva)",
+          items: [
+            {
+              name: "Registro Vial",
+              category: "Registro de accidentes",
+              description:
+                "Registra ubicación, participantes, vehículos y evidencias de un accidente de tránsito en un flujo guiado.",
+              tags: [],
+              status: "En desarrollo",
+              cta: { label: "Próximamente" },
+            },
+            {
+              name: "Pulseboard",
+              category: "Dashboard",
+              description:
+                "Métricas de producto en tiempo real con vistas configurables y alertas accionables.",
+              tags: ["Next.js", "PostgreSQL", "Recharts"],
+              status: "Prototipo",
+            },
+            {
+              name: "Shipyard",
+              category: "Herramienta CLI",
+              description: "Automatiza versiones, changelogs y despliegues sin salir de la terminal.",
+              tags: ["Node.js", "CLI", "GitHub Actions"],
+              status: "Beta",
+            },
+          ],
+        },
+        EN: {
+          eyebrow: "Projects",
+          title: "Recent work",
+          intro:
+            "A selection of products and experiments where the detail matters as much as the idea.",
+          demoNote:
+            "Names, data and results are fictional. This prototype is for validating the visual direction.",
+          newTab: " (opens in a new tab)",
+          items: [
+            {
+              name: "Registro Vial",
+              category: "Accident reporting",
+              description:
+                "Capture location, parties, vehicles and evidence from a traffic accident in a guided flow.",
+              tags: [],
+              status: "In progress",
+              cta: { label: "Coming soon" },
+            },
+            {
+              name: "Pulseboard",
+              category: "Dashboard",
+              description: "Real-time product metrics with configurable views and actionable alerts.",
+              tags: ["Next.js", "PostgreSQL", "Recharts"],
+              status: "Prototype",
+            },
+            {
+              name: "Shipyard",
+              category: "CLI tool",
+              description: "Automate versions, changelogs and deployments without leaving the terminal.",
+              tags: ["Node.js", "CLI", "GitHub Actions"],
+              status: "Beta",
+            },
+          ],
+        },
+      };
+
+      const state = {
+        lang: "ES",
+        scenario: "absent",
+        unsafe: "javascript:void(0)",
+        layout: "auto",
+      };
+
+      function isSafeHttps(value) {
+        if (typeof value !== "string") return false;
+        const trimmed = value.trim();
+        if (!trimmed) return false;
+        try {
+          const url = new URL(trimmed);
+          return url.protocol === "https:" && url.hostname.length > 0;
+        } catch {
+          return false;
+        }
+      }
+
+      function candidateHref() {
+        if (state.scenario === "https") return EXAMPLE_HREF;
+        if (state.scenario === "empty") return "";
+        if (state.scenario === "unsafe") return state.unsafe;
+        return undefined;
+      }
+
+      function externalIcon() {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 12 12");
+        svg.setAttribute("width", "12");
+        svg.setAttribute("height", "12");
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("focusable", "false");
+        const corner = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        corner.setAttribute("d", "M4.2 2.4H9.6V7.8");
+        corner.setAttribute("fill", "none");
+        corner.setAttribute("stroke", "currentColor");
+        corner.setAttribute("stroke-width", "1.2");
+        corner.setAttribute("stroke-linecap", "round");
+        corner.setAttribute("stroke-linejoin", "round");
+        const shaft = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        shaft.setAttribute("d", "M9.3 2.7L2.6 9.4");
+        shaft.setAttribute("fill", "none");
+        shaft.setAttribute("stroke", "currentColor");
+        shaft.setAttribute("stroke-width", "1.2");
+        shaft.setAttribute("stroke-linecap", "round");
+        svg.append(corner, shaft);
+        return svg;
+      }
+
+      function buildCta(label, lang) {
+        const href = candidateHref();
+        const safe = isSafeHttps(href);
+        if (!safe) {
+          const note = document.createElement("p");
+          note.className = "cta-slot cta-forthcoming";
+          note.textContent = label;
+          return note;
+        }
+
+        const slot = document.createElement("div");
+        slot.className = "cta-slot";
+        const link = document.createElement("a");
+        link.className = "cta-link";
+        link.href = href.trim();
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.append(document.createTextNode(label), externalIcon());
+        const hidden = document.createElement("span");
+        hidden.className = "sr-only";
+        hidden.textContent = CONTENT[lang].newTab;
+        link.append(hidden);
+        slot.append(link);
+        return slot;
+      }
+
+      function renderCard(item, index, lang) {
+        const article = document.createElement("article");
+        article.className = "card";
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+        const indexEl = document.createElement("span");
+        indexEl.className = "index";
+        indexEl.setAttribute("aria-hidden", "true");
+        indexEl.textContent = String(index + 1).padStart(2, "0");
+        const status = document.createElement("span");
+        status.className = "status";
+        status.textContent = item.status;
+        top.append(indexEl, status);
+
+        const category = document.createElement("p");
+        category.className = "category";
+        category.textContent = item.category;
+
+        const name = document.createElement("h3");
+        name.className = "name";
+        name.textContent = item.name;
+
+        const description = document.createElement("p");
+        description.className = "description";
+        description.textContent = item.description;
+
+        article.append(top, category, name, description);
+
+        if (item.tags.length > 0) {
+          const tags = document.createElement("ul");
+          tags.className = "tags";
+          item.tags.forEach((tag) => {
+            const li = document.createElement("li");
+            li.textContent = tag;
+            tags.append(li);
+          });
+          article.append(tags);
+        }
+
+        if (item.cta) article.append(buildCta(item.cta.label, lang));
+        return article;
+      }
+
+      function fact(label, value) {
+        const item = document.createElement("div");
+        item.className = "fact";
+        const span = document.createElement("span");
+        span.textContent = label;
+        const strong = document.createElement("strong");
+        strong.textContent = value;
+        item.append(span, strong);
+        return item;
+      }
+
+      function updateInspector() {
+        const first = document.querySelector("#grid .card");
+        const cta = first.querySelector(".cta-slot");
+        const link = first.querySelector("a");
+        const tags = first.querySelector(".tags");
+        const otherCtas = document.querySelectorAll("#grid .card:not(:first-child) .cta-slot").length;
+        const href = candidateHref();
+        const safe = isSafeHttps(href);
+        const note = document.getElementById("inspector-note");
+        const facts = document.getElementById("facts");
+        const markup = document.getElementById("markup");
+
+        facts.replaceChildren(
+          fact("Elemento", link ? "a" : cta ? cta.tagName.toLowerCase() : "ausente"),
+          fact("Enfocable", link ? "sí" : "no"),
+          fact("href en el DOM", link ? link.getAttribute("href") : "no"),
+          fact("rel / target", link ? link.rel + " / " + link.target : "no aplica"),
+          fact("Lista de tags", tags ? "visible" : "no se pinta"),
+          fact("CTA en otras tarjetas", String(otherCtas)),
+          fact("href candidato", href === undefined ? "omitido" : href === "" ? "(vacío)" : href),
+          fact("https seguro", safe ? "sí" : "no"),
+        );
+
+        if (state.scenario === "https") {
+          note.textContent =
+            "Previsualización. example.com no es Registro Vial. Tab debe parar en el enlace y mostrar el anillo esmeralda.";
+        } else if (state.scenario === "absent") {
+          note.textContent =
+            "Estado actual aprobado: sin href. Tab no debe parar en “Próximamente” / “Coming soon”.";
+        } else {
+          note.textContent =
+            "Este valor no activa el enlace. El rechazo se muestra aquí como texto; el fragmento no lo pone en un href.";
+        }
+
+        markup.textContent = cta ? cta.outerHTML : "(sin CTA)";
+      }
+
+      function render() {
+        const copy = CONTENT[state.lang];
+        document.documentElement.lang = state.lang === "ES" ? "es" : "en";
+        document.getElementById("lang-es").setAttribute("aria-pressed", String(state.lang === "ES"));
+        document.getElementById("lang-en").setAttribute("aria-pressed", String(state.lang === "EN"));
+        document.getElementById("eyebrow").textContent = copy.eyebrow;
+        document.getElementById("projects-title").textContent = copy.title;
+        document.getElementById("intro").textContent = copy.intro;
+        document.getElementById("demo-note").textContent = copy.demoNote;
+
+        const grid = document.getElementById("grid");
+        grid.replaceChildren(...copy.items.map((item, index) => renderCard(item, index, state.lang)));
+        document.getElementById("unsafe-kind").disabled = state.scenario !== "unsafe";
+        document.getElementById("stage").dataset.layout = state.layout;
+        document.querySelectorAll("[data-layout]").forEach((button) => {
+          if (!button.dataset.layout || button.id === "stage") return;
+          button.setAttribute("aria-pressed", String(button.dataset.layout === state.layout));
+        });
+        updateInspector();
+      }
+
+      document.getElementById("lang-es").addEventListener("click", () => {
+        state.lang = "ES";
+        render();
+      });
+      document.getElementById("lang-en").addEventListener("click", () => {
+        state.lang = "EN";
+        render();
+      });
+      document.querySelectorAll('input[name="scenario"]').forEach((input) => {
+        input.addEventListener("change", () => {
+          state.scenario = input.value;
+          render();
+        });
+      });
+      document.getElementById("unsafe-kind").addEventListener("change", (event) => {
+        state.unsafe = event.target.value;
+        render();
+      });
+      document.querySelectorAll(".layout-row button").forEach((button) => {
+        button.addEventListener("click", () => {
+          state.layout = button.dataset.layout;
+          render();
+        });
+      });
+
+      render();
+    </script>
+  </body>
+</html>

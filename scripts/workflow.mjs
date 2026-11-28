@@ -397,10 +397,10 @@ function approveStage(state, stageId, options) {
       `La etapa ${stageId} está en ${currentStatus}; prepara el artefacto y usa set ${stageId} pending-approval antes de aprobar.`,
     );
   }
-  const { stale } = checkState(state);
-  if (stale.length > 0) {
-    fail(`Hay aprobaciones obsoletas; resuelve primero:\n- ${stale.join('\n- ')}`);
-  }
+  // Reapproval must be able to replace this stage's stale artifact hashes.
+  // checkState also marks downstream approvals stale; dependencyIssues below
+  // blocks only when this stage's prerequisites are stale or unapproved.
+  checkState(state);
   const issues = dependencyIssues(state, stageId);
   if (issues.length > 0) {
     fail(`No se puede aprobar ${stageId}:\n- ${issues.join('\n- ')}.`);
