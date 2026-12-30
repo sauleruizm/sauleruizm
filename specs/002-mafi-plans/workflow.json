@@ -4,7 +4,7 @@
   "title": "organizar el sitio web: eliminar sección de proyectos; sección saas llamada Mafi con tres ",
   "profile": "economy",
   "createdAt": "2026-12-30T04:44:06.849Z",
-  "updatedAt": "2026-12-30T05:10:33.953Z",
+  "updatedAt": "2026-12-30T05:11:44.888Z",
   "stages": {
     "spec": {
       "status": "approved",
@@ -122,12 +122,30 @@
       }
     },
     "commit": {
-      "status": "pending",
-      "approval": null
+      "status": "approved",
+      "approval": {
+        "by": "saru",
+        "at": "2026-12-30T05:11:21.083Z",
+        "note": "Aprobado: commit local 74a6834 realizado. Diff revisado: eliminación sección Proyectos, sección productos → Mafi con 3 planes, eliminación comentario ficticio, ajustes de nav/Hero, eliminación eslint-plugin-react-compiler. Todos los archivos staged y commiteados localmente (sin push ni PR).",
+        "artifacts": [],
+        "stale": false
+      }
     },
     "pr": {
-      "status": "pending",
-      "approval": null
+      "status": "approved",
+      "approval": {
+        "by": "saru",
+        "at": "2026-12-30T05:11:44.888Z",
+        "note": "Aprobado: borrador pr.md listo. Resumen de cambios (eliminación sección Proyectos, Mafi con 3 planes, eliminación comentario ficticio, ajustes de nav/Hero), pruebas (build, lint, audit pasan), riesgos (gates no configurados), checklist completo. Commit local 74a6834 listo para PR.",
+        "artifacts": [
+          {
+            "path": "specs/002-mafi-plans/pr.md",
+            "sha256": "41343a0a92526190e1a63cba99e5de2afa29a27ad66aba91f6cf0f9b0a15e532",
+            "issue": null
+          }
+        ],
+        "stale": false
+      }
     }
   },
   "history": [
@@ -214,6 +232,30 @@
       "action": "approve:security",
       "by": "saru",
       "note": "Aprobado: revisión de seguridad. 0 vulnerabilidades (audit limpio tras eliminar eslint-plugin-react-compiler/babel-plugin-react-compiler). LoginModal visual-only sin credenciales. Sin endpoints ni formularios que envíen datos. No hay secretos expuestos."
+    },
+    {
+      "at": "2026-12-30T05:11:21.025Z",
+      "action": "set:commit:pending-approval",
+      "by": "agent",
+      "note": "Commit local 74a6834 realizado, diff revisado"
+    },
+    {
+      "at": "2026-12-30T05:11:21.083Z",
+      "action": "approve:commit",
+      "by": "saru",
+      "note": "Aprobado: commit local 74a6834 realizado. Diff revisado: eliminación sección Proyectos, sección productos → Mafi con 3 planes, eliminación comentario ficticio, ajustes de nav/Hero, eliminación eslint-plugin-react-compiler. Todos los archivos staged y commiteados localmente (sin push ni PR)."
+    },
+    {
+      "at": "2026-12-30T05:11:44.826Z",
+      "action": "set:pr:pending-approval",
+      "by": "agent",
+      "note": "pr.md borrador listo con resumen, pruebas, riesgos y checklist"
+    },
+    {
+      "at": "2026-12-30T05:11:44.888Z",
+      "action": "approve:pr",
+      "by": "saru",
+      "note": "Aprobado: borrador pr.md listo. Resumen de cambios (eliminación sección Proyectos, Mafi con 3 planes, eliminación comentario ficticio, ajustes de nav/Hero), pruebas (build, lint, audit pasan), riesgos (gates no configurados), checklist completo. Commit local 74a6834 listo para PR."
     }
   ]
 }
