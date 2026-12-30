@@ -16,7 +16,6 @@ export interface ProductItem {
   description: string;
   price: string;
   features: string[];
-  status: string;
   featured?: boolean;
 }
 
@@ -76,6 +75,7 @@ export interface SiteContent {
   products: {
     eyebrow: string;
     title: string;
+    subtitle: string;
     intro: string;
     cta: string;
     items: ProductItem[];
@@ -150,37 +150,32 @@ export const siteContent: Record<Lang, SiteContent> = {
     },
     products: {
       eyebrow: 'Productos SaaS',
-      title: 'Mafi, multi agentic financial',
+      title: 'Mafi',
+      subtitle: 'Multi-Agent Financial Intelligence',
       intro:
-        'Planes de escaneo de documentos y PDF de la DGI para equipos que necesitan avanzar sin ruido.',
+        'Planes de escaneo y analisis de documentos, para equipos que necesitan avanzar sin ruido.',
       cta: 'Solicitar acceso',
       items: [
         {
-          name: 'Gratuito',
-          tagline: 'Hasta 25 lecturas al año',
-          description:
-            'Plan gratuito para un solo cliente. Escanea 25 documentos en imagen al año.',
-          price: '0 €/año',
-          features: ['Un solo cliente', 'Escanea 25 documentos en imagen', '25 lecturas al año'],
-          status: 'Activo',
+          name: 'Prueba inicial',
+          tagline: 'Hasta 25 lecturas',
+          description: 'Conoce nuestro producto, orientado a contadores',
+          price: '0 USD',
+          features: ['Un cliente', 'Una declaración', '25 documentos máximo'],
         },
         {
           name: 'Estándar',
-          tagline: '200 lecturas al año',
-          description:
-            'Escanea 200 imágenes y obtén 200 PDF de la DGI. Un usuario simultáneo.',
-          price: '100 €/año',
-          features: ['200 imágenes al año', '200 PDF de la DGI', 'Un usuario simultáneo'],
-          status: 'Activo',
+          tagline: 'Hasta 1K lecturas',
+          description: 'Trabaja en equipo para organizar múltiples clientes',
+          price: '100 USD',
+          features: ['Dos usuarios simultáneamente', 'Guarda los documentos'],
         },
         {
           name: 'Empresarial',
-          tagline: '5000 imágenes y 5000 PDF de la DGI',
-          description:
-            'Plan para conglomerados con 5000 imágenes, 5000 PDF de la DGI y 3 usuarios simultáneos.',
-          price: '150 €/año',
-          features: ['5000 imágenes al año', '5000 PDF de la DGI', 'Conglomerados', '3 usuarios simultáneos'],
-          status: 'Activo',
+          tagline: '+ 10K lecturas',
+          description: 'Aumente el equipo de trabajo, agrega conglomerados y múltiples clientes',
+          price: 'Contactar',
+          features: ['Sin límite de usuarios', 'Trabaja con múltiples empresas y conglomerados'],
         },
       ],
     },
@@ -281,37 +276,32 @@ export const siteContent: Record<Lang, SiteContent> = {
     },
     products: {
       eyebrow: 'SaaS products',
-      title: 'Mafi, multi agentic financial',
+      title: 'Mafi',
+      subtitle: 'Multi-Agent Financial Intelligence',
       intro:
-        'Document scanning and DGI PDF plans for teams that need to move forward without the noise.',
+        'Document scanning and analysis plans for teams that need to move forward without the noise.',
       cta: 'Request access',
       items: [
         {
-          name: 'Free',
-          tagline: 'Up to 25 readings per year',
-          description:
-            'Free plan for a single client. Scan 25 image documents per year.',
-          price: '0 €/year',
-          features: ['Single client', 'Scan 25 image documents', '25 readings per year'],
-          status: 'Active',
+          name: 'Free trial',
+          tagline: 'Up to 25 readings',
+          description: 'Get to know our product, oriented to accountants',
+          price: '0 USD',
+          features: ['One client', 'One statement', 'Maximum 25 documents'],
         },
         {
           name: 'Standard',
-          tagline: '200 readings per year',
-          description:
-            'Scan 200 images and get 200 DGI PDFs. One simultaneous user.',
-          price: '100 €/year',
-          features: ['200 images per year', '200 DGI PDFs', 'One simultaneous user'],
-          status: 'Active',
+          tagline: 'Up to 1K readings',
+          description: 'Work as a team to organize multiple clients',
+          price: '100 USD',
+          features: ['Two simultaneous users', 'Save documents'],
         },
         {
           name: 'Business',
-          tagline: '5000 images and 5000 DGI PDFs',
-          description:
-            'Plan for conglomerates with 5000 images, 5000 DGI PDFs and 3 simultaneous users.',
-          price: '150 €/year',
-          features: ['5000 images per year', '5000 DGI PDFs', 'Conglomerates', '3 simultaneous users'],
-          status: 'Active',
+          tagline: '+ 10K readings',
+          description: 'Grow the team, add conglomerates and multiple clients',
+          price: 'Contact us',
+          features: ['Unlimited users', 'Work with multiple companies and conglomerates'],
         },
       ],
     },

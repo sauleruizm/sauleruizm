@@ -1,0 +1,335 @@
+{
+  "version": 2,
+  "id": "003-mafi-planes-precios",
+  "title": "Actualizar la sección de productos SaaS 'Mafi' del portfolio: cambiar el título a 'Mafi' c",
+  "profile": "balanced",
+  "createdAt": "2026-12-30T06:16:27.055Z",
+  "updatedAt": "2026-12-30T14:48:10.422Z",
+  "stages": {
+    "spec": {
+      "status": "approved",
+      "approval": {
+        "by": "saru",
+        "at": "2026-12-30T06:20:46.169Z",
+        "note": "Aprobado: especificación de Mafi planes y precios (título Mafi, subtítulo Multi-Agent Financial Intelligence, intro escaneo y análisis de documentos, 3 planes sin badge/estado, precios en USD sin sufijo de periodo, copy ES/EN sincronizado, estilo actual conservado).",
+        "artifacts": [
+          {
+            "path": "specs/003-mafi-planes-precios/spec.md",
+            "sha256": "f6c52638d79d7b6e3a6ab5aae773cbfadfa3f1e2bcd56f4b0473ad0ce4bc8d99",
+            "issue": null
+          },
+          {
+            "path": "specs/003-mafi-planes-precios/acceptance.md",
+            "sha256": "689ac89ea39b15028b16e8140b555c3034f310158a93f3fdb867c54e1692db43",
+            "issue": null
+          }
+        ],
+        "stale": false
+      }
+    },
+    "design": {
+      "status": "approved",
+      "approval": {
+        "by": "saru",
+        "at": "2026-12-30T06:22:33.513Z",
+        "note": "Aprobado: diseño y prototipo navegable (estilo actual conservado, subtítulo Multi-Agent Financial Intelligence, eliminación de badge .status, 3 cards con textos y precios USD, prototipo navegable ES/EN).",
+        "artifacts": [
+          {
+            "path": "specs/003-mafi-planes-precios/design/design.md",
+            "sha256": "0a4c581d011d496b484e6d2a1051e041fd255cc9fb9500aa5ed15cc459264d9d",
+            "issue": null
+          }
+        ],
+        "stale": false
+      }
+    },
+    "diagrams": {
+      "status": "skipped",
+      "approval": null
+    },
+    "plan": {
+      "status": "approved",
+      "approval": {
+        "by": "saru",
+        "at": "2026-12-30T14:35:26.347Z",
+        "note": "Re-aprobado: plan y models.md actualizados al perfil balanced global (SaruFlow global, 13 etapas). Modelos OpenCode Go incluidos en suscripción.",
+        "artifacts": [
+          {
+            "path": "specs/003-mafi-planes-precios/plan.md",
+            "sha256": "ebd5fe104a59ecba485a6321fa0f2936cd060f4c7c20b9f44caf3d9d459a306d",
+            "issue": null
+          },
+          {
+            "path": "specs/003-mafi-planes-precios/tasks.md",
+            "sha256": "e23706d809862c9819fecb791a4d90da2600d6c64f9ac1b1340835906d6a2bc0",
+            "issue": null
+          },
+          {
+            "path": "specs/003-mafi-planes-precios/models.md",
+            "sha256": "5e691ed5f91ffe06dd3d769603fe4009406fdb4a5f7ac7411d852c97ca0d52bf",
+            "issue": null
+          }
+        ],
+        "stale": false
+      }
+    },
+    "design-test": {
+      "status": "approved",
+      "approval": {
+        "by": "saru",
+        "at": "2026-12-30T14:37:09.674Z",
+        "note": "Aprobado: escenarios y plan de pruebas (tests/content.test.mjs, tests/products.test.mjs, node:test).",
+        "artifacts": [
+          {
+            "path": "specs/003-mafi-planes-precios/design-test.md",
+            "sha256": "4c21146c219d6f46048588de718fdc9220a661a602d69b237207710cd50a9368",
+            "issue": null
+          }
+        ],
+        "stale": false
+      }
+    },
+    "implementation-test": {
+      "status": "done",
+      "approval": null
+    },
+    "implementation-plan": {
+      "status": "done",
+      "approval": null
+    },
+    "verification": {
+      "status": "approved",
+      "approval": {
+        "by": "saru",
+        "at": "2026-12-30T14:46:35.828Z",
+        "note": "Aprobado: verificación de calidad con perfil balanced. build/lint/dependencies passed; 12/12 tests unitarios; gates unit/browser/visual/accessibility/seo/secrets not-configured.",
+        "artifacts": [
+          {
+            "path": "specs/003-mafi-planes-precios/verification.md",
+            "sha256": "2dc18d6adae4b453126a10a24455cb7b673609114d0dbd5463f8bac0f8e567b2",
+            "issue": null
+          }
+        ],
+        "stale": false
+      }
+    },
+    "documentation": {
+      "status": "skipped",
+      "approval": null
+    },
+    "review": {
+      "status": "done",
+      "approval": null
+    },
+    "security": {
+      "status": "done",
+      "approval": null
+    },
+    "commit": {
+      "status": "approved",
+      "approval": {
+        "by": "saru",
+        "at": "2026-12-30T14:48:10.292Z",
+        "note": "Aprobado: commit local de Mafi planes (site.ts, Products.tsx, tests, specs). Sin push ni PR.",
+        "artifacts": [],
+        "stale": false,
+        "head": "c8a24c2da45ac6d5b2db1ed7edf67f0fd902d5f3",
+        "fingerprint": "b254d8f29952b62eaf11f7e9361ec92fe237272ac0390f990d62b81e9d411bbc"
+      }
+    },
+    "pr": {
+      "status": "pending",
+      "approval": null
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-30T06:16:27.055Z",
+      "action": "init",
+      "by": "system",
+      "note": "Actualizar la sección de productos SaaS 'Mafi' del portfolio: cambiar el título a 'Mafi' c [economy]"
+    },
+    {
+      "at": "2026-12-30T06:18:04.085Z",
+      "action": "set:spec:pending-approval",
+      "by": "agent",
+      "note": "spec.md y acceptance.md listos: título Mafi, subtítulo Multi-Agent Financial Intelligence, intro DGI→escaneo/analisis, 3 planes sin badge, precios USD, sync ES/EN, estilo conservado."
+    },
+    {
+      "at": "2026-12-30T06:20:07.637Z",
+      "action": "set:spec:changes-requested",
+      "by": "agent",
+      "note": "Usuario solicita eliminar el sufijo '/año' de los precios (solo monto en USD)."
+    },
+    {
+      "at": "2026-12-30T06:20:23.887Z",
+      "action": "set:spec:pending-approval",
+      "by": "agent",
+      "note": "Precios corregidos: solo monto en USD sin '/año' (0 USD y 100 USD). spec.md y acceptance.md actualizados."
+    },
+    {
+      "at": "2026-12-30T06:20:46.170Z",
+      "action": "approve:spec",
+      "by": "saru",
+      "note": "Aprobado: especificación de Mafi planes y precios (título Mafi, subtítulo Multi-Agent Financial Intelligence, intro escaneo y análisis de documentos, 3 planes sin badge/estado, precios en USD sin sufijo de periodo, copy ES/EN sincronizado, estilo actual conservado)."
+    },
+    {
+      "at": "2026-12-30T06:21:49.535Z",
+      "action": "set:design:pending-approval",
+      "by": "agent",
+      "note": "Diseño y prototipo navegable listos: estilo actual conservado, subtítulo Multi-Agent Financial Intelligence, eliminación de badge .status, 3 cards con nuevos textos y precios USD (0 USD, 100 USD, Contactar), prototipo navegable ES/EN."
+    },
+    {
+      "at": "2026-12-30T06:22:33.513Z",
+      "action": "approve:design",
+      "by": "saru",
+      "note": "Aprobado: diseño y prototipo navegable (estilo actual conservado, subtítulo Multi-Agent Financial Intelligence, eliminación de badge .status, 3 cards con textos y precios USD, prototipo navegable ES/EN)."
+    },
+    {
+      "at": "2026-12-30T06:30:24.673Z",
+      "action": "set:plan:pending-approval",
+      "by": "agent",
+      "note": "Plan técnico listo: plan.md, tasks.md (3 tareas: site.ts, Products.tsx, verificación), models.md. Modelo planner opencode/deepseek-v4.1-flash-free (gratuito, coste /usr/bin/zsh)."
+    },
+    {
+      "at": "2026-12-30T06:30:30.654Z",
+      "action": "set:plan:pending-approval",
+      "by": "agent",
+      "note": "Plan técnico listo: plan.md, tasks.md y models.md (3 tareas sobre site.ts y Products.tsx, sin CSS, coste $0, modelo opencode/deepseek-v4.1-flash-free). Pendiente de aprobación humana."
+    },
+    {
+      "at": "2026-12-30T06:32:28.536Z",
+      "action": "set:plan:pending-approval",
+      "by": "agent",
+      "note": "Plan técnico listo: plan.md, tasks.md (3 tareas: site.ts, Products.tsx, verificación), models.md. Modelo planner opencode/deepseek-v4.1-flash-free (gratuito, coste /usr/bin/zsh)."
+    },
+    {
+      "at": "2026-12-30T06:32:53.935Z",
+      "action": "approve:plan",
+      "by": "saru",
+      "note": "Aprobado: plan técnico (plan.md, tasks.md con 3 tareas, models.md). Modelo planner opencode/deepseek-v4.1-flash-free gratuito, coste /usr/bin/zsh. Stack React/Vite, archivos site.ts y Products.tsx, sin tocar CSS."
+    },
+    {
+      "at": "2026-12-30T06:33:46.171Z",
+      "action": "set:implementation:in-progress",
+      "by": "agent",
+      "note": "Implementando tareas 1 y 2: site.ts y Products.tsx."
+    },
+    {
+      "at": "2026-12-30T06:34:01.063Z",
+      "action": "set:implementation:done",
+      "by": "agent",
+      "note": "Implementadas T1 (site.ts: título Mafi, subtítulo Multi-Agent Financial Intelligence, intro ES/EN, 3 planes sin status, precios USD) y T2 (Products.tsx: subtítulo y sin badge .status). pnpm build y pnpm lint pasan; test:workflow falla por invocación preexistente de node --test. Sin CSS ni commit."
+    },
+    {
+      "at": "2026-12-30T07:21:55.003Z",
+      "action": "set:verification:pending-approval",
+      "by": "agent",
+      "note": "Gates configurados superados: build (exit 0), lint (exit 0), dependencies/audit (exit 0). verification.md escrito (runner de HEAD porque scripts/quality.mjs está borrado en el árbol; evidencia documentada). not-configured: unit, browser, visual, accessibility, seo, secrets (no cuentan). Fallo sin ocultar: pnpm test:workflow (Q-003) falla porque scripts/test-*.mjs están borrados en el árbol (preexistente, ajeno a src/); 166 archivos trackeados borrados sin staged (infra .opencode/.agents/scripts). Cambios en src/ solo site.ts y Products.tsx, sin CSS ni lógica. Pendiente aprobación humana."
+    },
+    {
+      "at": "2026-12-30T07:41:10.589Z",
+      "action": "approve:verification",
+      "by": "saru",
+      "note": "Aprobado: verificación de calidad. Gates build/lint/dependencies pasan (evidencia real en verification.md). Gates no configurados (unit, browser, visual, accessibility, seo, secrets) reportan not-configured. Fallos preexistentes (scripts borrados del entorno) no relacionados con src/."
+    },
+    {
+      "at": "2026-12-30T14:31:53.160Z",
+      "action": "set-profile:balanced",
+      "by": "saru",
+      "note": "Cambio a perfil balanced: modelos gratuitos alcanzaron límite de uso."
+    },
+    {
+      "at": "2026-12-30T14:31:53.160Z",
+      "action": "approval-stale",
+      "by": "system",
+      "note": "Cambió el perfil de modelos; revisa models.md."
+    },
+    {
+      "at": "2026-12-30T14:31:53.164Z",
+      "action": "approval-stale",
+      "by": "system",
+      "note": "Una dependencia aprobada cambió."
+    },
+    {
+      "at": "2026-12-30T14:32:10.661Z",
+      "action": "set:plan:pending-approval",
+      "by": "agent",
+      "note": "models.md actualizado al perfil balanced (OpenCode Go). Re-aprobación requerida tras cambio de perfil economy→balanced."
+    },
+    {
+      "at": "2026-12-30T14:34:01.932Z",
+      "action": "migrated",
+      "by": "system",
+      "note": "workflow.json v1 → v2: 13 etapas con grafo (review/security paralelas tras verification; commit tras ambas); implementation reflejada en implementation-test e implementation-plan; backup en workflow.v1.json."
+    },
+    {
+      "at": "2026-12-30T14:35:26.347Z",
+      "action": "approve:plan",
+      "by": "saru",
+      "note": "Re-aprobado: plan y models.md actualizados al perfil balanced global (SaruFlow global, 13 etapas). Modelos OpenCode Go incluidos en suscripción."
+    },
+    {
+      "at": "2026-12-30T14:36:05.233Z",
+      "action": "set:design-test:pending-approval",
+      "by": "agent",
+      "note": "design-test.md listo: escenarios E-001..E-012 derivados de AC-001..AC-010 y Q-001..Q-003, plan de pruebas con tests/content.test.mjs y tests/products.test.mjs (node:test)."
+    },
+    {
+      "at": "2026-12-30T14:37:09.674Z",
+      "action": "approve:design-test",
+      "by": "saru",
+      "note": "Aprobado: escenarios y plan de pruebas (tests/content.test.mjs, tests/products.test.mjs, node:test)."
+    },
+    {
+      "at": "2026-12-30T14:40:42.837Z",
+      "action": "set:implementation-test:done",
+      "by": "agent",
+      "note": "Pruebas TDD creadas y pasando: tests/content.test.mjs (E-001..E-009) y tests/products.test.mjs (E-004/E-011); node --test: 12/12 pass. Rojo retroactivo no reproducible porque la producción ya existía (implementation v1). Documentado en implementation.md."
+    },
+    {
+      "at": "2026-12-30T14:41:05.219Z",
+      "action": "set:implementation-plan:done",
+      "by": "agent",
+      "note": "Implementación de producción verificada contra plan.md/tasks.md: T-001 site.ts y T-002 Products.tsx conformes, sin tocar CSS ni LoginModal. Evidencia real: node --test tests/content.test.mjs tests/products.test.mjs (12/12 pass, exit 0), pnpm build (exit 0), pnpm lint (exit 0). implementation.md actualizado."
+    },
+    {
+      "at": "2026-12-30T14:43:16.172Z",
+      "action": "set:verification:pending-approval",
+      "by": "agent",
+      "note": "Gates configurados (build, lint, dependencies) en PASS; unit manual 12/12 (node --test); gate unit not-configured; pnpm test:workflow FALLA por infraestructura borrada preexistente (config/model-profiles, .opencode/agents, .agents/skills). Aprobación humana pendiente."
+    },
+    {
+      "at": "2026-12-30T14:46:35.829Z",
+      "action": "approve:verification",
+      "by": "saru",
+      "note": "Aprobado: verificación de calidad con perfil balanced. build/lint/dependencies passed; 12/12 tests unitarios; gates unit/browser/visual/accessibility/seo/secrets not-configured."
+    },
+    {
+      "at": "2026-12-30T14:47:05.086Z",
+      "action": "set:security:done",
+      "by": "agent",
+      "note": "Revisión de seguridad sin hallazgos bloqueantes. Diff solo copy (site.ts) y render (Products.tsx) + tests de solo lectura. Sin secretos en diff/tests/specs, sin .env en repo, pnpm audit --audit-level=high exit 0 re-ejecutado, sin dependencias nuevas, sin XSS/eval/innerHTML, LoginModal intacto y visual-only. Gate secrets not-configured: cubierto por revisión manual (security.md). Observación no bloqueante para commit: ~160 ficheros de infra borrados sin staged, revisar git status antes del staged."
+    },
+    {
+      "at": "2026-12-30T14:47:13.277Z",
+      "action": "set:review:done",
+      "by": "agent",
+      "note": "Sin hallazgos bloqueantes: diff coincide con spec/plan, AC-001..AC-010 verificados, 12/12 tests en verde reproducidos. 4 notas no bloqueantes (CSS .status muerto, fragilidad menor de tests, staging selectivo en commit, margen del subtitle). Etapa condicional on-fail."
+    },
+    {
+      "at": "2026-12-30T14:48:10.155Z",
+      "action": "set:commit:pending-approval",
+      "by": "agent",
+      "note": "Diff revisado: site.ts, Products.tsx, tests/, specs/003-mafi-planes-precios/. Sin CSS ni infraestructura."
+    },
+    {
+      "at": "2026-12-30T14:48:10.292Z",
+      "action": "approve:commit",
+      "by": "saru",
+      "note": "Aprobado: commit local de Mafi planes (site.ts, Products.tsx, tests, specs). Sin push ni PR."
+    }
+  ],
+  "status": "in-progress",
+  "completedAt": null
+}
