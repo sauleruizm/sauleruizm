@@ -9,7 +9,6 @@ interface LayoutProps {
 }
 
 const NAV_ITEMS = [
-  { key: 'projects', href: '#proyectos' },
   { key: 'products', href: '#productos' },
   { key: 'about', href: '#sobre-mi' },
   { key: 'contact', href: '#contacto' },

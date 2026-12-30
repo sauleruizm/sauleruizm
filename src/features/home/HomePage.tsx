@@ -5,7 +5,6 @@ import { About } from './components/About';
 import { Contact } from './components/Contact';
 import { Hero } from './components/Hero';
 import { Products } from './components/Products';
-import { Projects } from './components/Projects';
 
 export const HomePage = () => {
   const { lang } = usePreferences();
@@ -20,7 +19,6 @@ export const HomePage = () => {
   return (
     <>
       <Hero />
-      <Projects />
       <Products />
       <About />
       <Contact />

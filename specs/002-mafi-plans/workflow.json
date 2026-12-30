@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "id": "002-mafi-plans",
+  "title": "organizar el sitio web: eliminar sección de proyectos; sección saas llamada Mafi con tres ",
+  "profile": "economy",
+  "createdAt": "2026-12-30T04:44:06.849Z",
+  "updatedAt": "2026-12-30T05:10:33.953Z",
+  "stages": {
+    "spec": {
+      "status": "approved",
+      "approval": {
+        "by": "saru",
+        "at": "2026-12-30T04:45:05.145Z",
+        "note": "Aprobado: alcance, criterios y cambios de contenido (eliminar proyectos, tres planes Mafi, título, comentario ficticio, CTA hero).",
+        "artifacts": [
+          {
+            "path": "specs/002-mafi-plans/spec.md",
+            "sha256": "353be67a8a7ef6a7b7059d09c7034c1df9d67ec9639ae6f6c54969f7876c7f73",
+            "issue": null
+          },
+          {
+            "path": "specs/002-mafi-plans/acceptance.md",
+            "sha256": "91d652989e343f005921f9021fec9c7e71812ed16b97c5ff3cee36f2b12fcd8b",
+            "issue": null
+          }
+        ],
+        "stale": false
+      }
+    },
+    "design": {
+      "status": "approved",
+      "approval": {
+        "by": "saru",
+        "at": "2026-12-30T04:45:46.819Z",
+        "note": "Aprobado: se conserva el mismo diseño web, solo cambios de contenido y estructura.",
+        "artifacts": [
+          {
+            "path": "specs/002-mafi-plans/design/design.md",
+            "sha256": "9a27eae2f0702ce7cc3e68339918841568f0c5f91a4ab7bb0d43389d409d6611",
+            "issue": null
+          }
+        ],
+        "stale": false
+      }
+    },
+    "plan": {
+      "status": "approved",
+      "approval": {
+        "by": "saru",
+        "at": "2026-12-30T04:47:16.020Z",
+        "note": "Aprobado: plan técnico, tareas y modelos (perfil economy) para eliminar proyectos e implantar planes Mafi.",
+        "artifacts": [
+          {
+            "path": "specs/002-mafi-plans/plan.md",
+            "sha256": "6d8eed3a9b903277b1b6fcf2a24e18560e694364614d082e3aa32cabe1084dc8",
+            "issue": null
+          },
+          {
+            "path": "specs/002-mafi-plans/tasks.md",
+            "sha256": "e9d849156aa7e0be3c62135429be5a0a552f247d959336934ccbb59ea3ff0e56",
+            "issue": null
+          },
+          {
+            "path": "specs/002-mafi-plans/models.md",
+            "sha256": "40b18e91b358c8bd669acb06ccf25c2f67ad817cc0d22cdd24c02908f6a8aba7",
+            "issue": null
+          }
+        ],
+        "stale": false
+      }
+    },
+    "implementation": {
+      "status": "done",
+      "approval": null
+    },
+    "verification": {
+      "status": "approved",
+      "approval": {
+        "by": "saru",
+        "at": "2026-12-30T05:09:22.381Z",
+        "note": "Aprobado: verificación de calidad. Gates configurados pasan (build, lint, dependencies). No hay vulnerabilidades. Los gates no configurados (unit, browser, visual, accessibility, seo, secrets) reportan not-configured según el manual SaruFlow.",
+        "artifacts": [
+          {
+            "path": "specs/002-mafi-plans/verification.md",
+            "sha256": "625acccbfeb0e4983017ac5e197fc0363ab43c9dd66cefb8748a2df7cbb1ca67",
+            "issue": null
+          }
+        ],
+        "stale": false
+      }
+    },
+    "review": {
+      "status": "approved",
+      "approval": {
+        "by": "saru",
+        "at": "2026-12-30T05:10:17.887Z",
+        "note": "Aprobado: revisión de código. Cambios revisados (eliminación sección Proyectos, sección productos → Mafi con 3 planes, eliminación comentario ficticio, ajustes de nav/Hero). Build, lint y audit pasan con 0 vulnerabilidades. No hay bugs ni regresiones; diseño mantenido.",
+        "artifacts": [
+          {
+            "path": "specs/002-mafi-plans/review.md",
+            "sha256": "a649c0cc9c7f1761252fa272d41f8ebe84a79f7a750ab053a95c8b8446061b27",
+            "issue": null
+          }
+        ],
+        "stale": false
+      }
+    },
+    "security": {
+      "status": "approved",
+      "approval": {
+        "by": "saru",
+        "at": "2026-12-30T05:10:33.953Z",
+        "note": "Aprobado: revisión de seguridad. 0 vulnerabilidades (audit limpio tras eliminar eslint-plugin-react-compiler/babel-plugin-react-compiler). LoginModal visual-only sin credenciales. Sin endpoints ni formularios que envíen datos. No hay secretos expuestos.",
+        "artifacts": [
+          {
+            "path": "specs/002-mafi-plans/security.md",
+            "sha256": "4327c78a5b4912cae947f15631ce9f71d6c71cffd3e5c9f16d9fce1bcccb5a03",
+            "issue": null
+          }
+        ],
+        "stale": false
+      }
+    },
+    "commit": {
+      "status": "pending",
+      "approval": null
+    },
+    "pr": {
+      "status": "pending",
+      "approval": null
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-30T04:44:06.849Z",
+      "action": "init",
+      "by": "system",
+      "note": "organizar el sitio web: eliminar sección de proyectos; sección saas llamada Mafi con tres  [economy]"
+    },
+    {
+      "at": "2026-12-30T04:44:35.286Z",
+      "action": "set:spec:pending-approval",
+      "by": "agent",
+      "note": "Spec y acceptance listos para revisión: eliminación de proyectos, tres planes Mafi, título cambiado y comentario ficticio removido."
+    },
+    {
+      "at": "2026-12-30T04:45:05.145Z",
+      "action": "approve:spec",
+      "by": "saru",
+      "note": "Aprobado: alcance, criterios y cambios de contenido (eliminar proyectos, tres planes Mafi, título, comentario ficticio, CTA hero)."
+    },
+    {
+      "at": "2026-12-30T04:45:19.476Z",
+      "action": "set:design:pending-approval",
+      "by": "agent",
+      "note": "Diseño documentado: se conserva el diseño web actual, solo cambios de contenido y estructura (sin tocar CSS)."
+    },
+    {
+      "at": "2026-12-30T04:45:46.819Z",
+      "action": "approve:design",
+      "by": "saru",
+      "note": "Aprobado: se conserva el mismo diseño web, solo cambios de contenido y estructura."
+    },
+    {
+      "at": "2026-12-30T04:46:11.723Z",
+      "action": "set:plan:pending-approval",
+      "by": "agent",
+      "note": "Plan, tareas y modelos listos (perfil economy). Seis tareas definidas: editar site.ts, HomePage.tsx, eliminar Projects.tsx, editar Layout.tsx, editar Hero.tsx, verificar build/lint/tests."
+    },
+    {
+      "at": "2026-12-30T04:47:16.020Z",
+      "action": "approve:plan",
+      "by": "saru",
+      "note": "Aprobado: plan técnico, tareas y modelos (perfil economy) para eliminar proyectos e implantar planes Mafi."
+    },
+    {
+      "at": "2026-12-30T04:52:32.354Z",
+      "action": "set:implementation:done",
+      "by": "agent",
+      "note": "Implementación completa: site.ts, HomePage.tsx, Layout.tsx, Hero.tsx, Products.tsx actualizados; Projects.tsx eliminado. Build, lint y test:workflow pasan."
+    },
+    {
+      "at": "2026-12-30T04:52:57.547Z",
+      "action": "set:verification:pending-approval",
+      "by": "agent",
+      "note": "Build y lint pasan. Dependencies falla con vulnerabilidades preexistentes (cross-spawn, vite, etc.) no relacionadas con los cambios de contenido. Otras puertas no configuradas."
+    },
+    {
+      "at": "2026-12-30T05:09:22.381Z",
+      "action": "approve:verification",
+      "by": "saru",
+      "note": "Aprobado: verificación de calidad. Gates configurados pasan (build, lint, dependencies). No hay vulnerabilidades. Los gates no configurados (unit, browser, visual, accessibility, seo, secrets) reportan not-configured según el manual SaruFlow."
+    },
+    {
+      "at": "2026-12-30T05:10:15.036Z",
+      "action": "set:review:pending-approval",
+      "by": "agent",
+      "note": "review.md listo con revisión de cambios implementados"
+    },
+    {
+      "at": "2026-12-30T05:10:17.887Z",
+      "action": "approve:review",
+      "by": "saru",
+      "note": "Aprobado: revisión de código. Cambios revisados (eliminación sección Proyectos, sección productos → Mafi con 3 planes, eliminación comentario ficticio, ajustes de nav/Hero). Build, lint y audit pasan con 0 vulnerabilidades. No hay bugs ni regresiones; diseño mantenido."
+    },
+    {
+      "at": "2026-12-30T05:10:33.882Z",
+      "action": "set:security:pending-approval",
+      "by": "agent",
+      "note": "security.md listo con revisión de secretos, autorización, datos y dependencias"
+    },
+    {
+      "at": "2026-12-30T05:10:33.953Z",
+      "action": "approve:security",
+      "by": "saru",
+      "note": "Aprobado: revisión de seguridad. 0 vulnerabilidades (audit limpio tras eliminar eslint-plugin-react-compiler/babel-plugin-react-compiler). LoginModal visual-only sin credenciales. Sin endpoints ni formularios que envíen datos. No hay secretos expuestos."
+    }
+  ]
+}

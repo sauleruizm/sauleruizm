@@ -10,15 +10,6 @@ export interface ProjectCta {
   href?: string;
 }
 
-export interface ProjectItem {
-  name: string;
-  category: string;
-  description: string;
-  tags: string[];
-  status: string;
-  cta?: ProjectCta;
-}
-
 export interface ProductItem {
   name: string;
   tagline: string;
@@ -59,7 +50,6 @@ export interface SiteContent {
   nav: {
     label: string;
     mobileLabel: string;
-    projects: string;
     products: string;
     about: string;
     contact: string;
@@ -83,18 +73,10 @@ export interface SiteContent {
       lines: TerminalLine[];
     };
   };
-  projects: {
-    eyebrow: string;
-    title: string;
-    intro: string;
-    demoNote: string;
-    items: ProjectItem[];
-  };
   products: {
     eyebrow: string;
     title: string;
     intro: string;
-    demoNote: string;
     cta: string;
     items: ProductItem[];
   };
@@ -132,13 +114,12 @@ export const siteContent: Record<Lang, SiteContent> = {
     meta: {
       title: 'saru — Desarrollador de producto',
       description:
-        'Portfolio de saru: proyectos, productos SaaS y una forma de construir con criterio. Prototipo con contenido de ejemplo.',
+        'Portfolio de saru: productos SaaS y una forma de construir con criterio. Prototipo con contenido de ejemplo.',
     },
     skipLink: 'Saltar al contenido',
     nav: {
       label: 'Navegación principal',
       mobileLabel: 'Secciones',
-      projects: 'Proyectos',
       products: 'Productos',
       about: 'Sobre mí',
       contact: 'Contacto',
@@ -155,7 +136,7 @@ export const siteContent: Record<Lang, SiteContent> = {
       titleAccent: 'inevitables.',
       description:
         'Soy saru. Diseño y desarrollo interfaces claras, rápidas y cuidadas al detalle. Este es un prototipo navegable con contenido de ejemplo.',
-      primaryCta: 'Explorar proyectos',
+      primaryCta: 'Explorar productos',
       secondaryCta: 'Hablemos',
       demoBadge: 'Prototipo · contenido de ejemplo',
       terminal: {
@@ -167,77 +148,39 @@ export const siteContent: Record<Lang, SiteContent> = {
         ],
       },
     },
-    projects: {
-      eyebrow: 'Proyectos',
-      title: 'Trabajo reciente',
-      intro:
-        'Una selección de productos y experimentos donde el detalle importa tanto como la idea.',
-      demoNote:
-        'Nombres, datos y resultados son ficticios. Este prototipo sirve para validar la dirección visual.',
-      items: [
-        {
-          name: 'Registro Vial',
-          category: 'Registro de accidentes',
-          description:
-            'Registra ubicación, participantes, vehículos y evidencias de un accidente de tránsito en un flujo guiado.',
-          tags: [],
-          status: 'En desarrollo',
-          cta: { label: 'Próximamente' },
-        },
-        {
-          name: 'Pulseboard',
-          category: 'Dashboard',
-          description:
-            'Métricas de producto en tiempo real con vistas configurables y alertas accionables.',
-          tags: ['Next.js', 'PostgreSQL', 'Recharts'],
-          status: 'Prototipo',
-        },
-        {
-          name: 'Shipyard',
-          category: 'Herramienta CLI',
-          description:
-            'Automatiza versiones, changelogs y despliegues sin salir de la terminal.',
-          tags: ['Node.js', 'CLI', 'GitHub Actions'],
-          status: 'Beta',
-        },
-      ],
-    },
     products: {
       eyebrow: 'Productos SaaS',
-      title: 'Herramientas en marcha',
+      title: 'Mafi, multi agentic financial',
       intro:
-        'Productos pequeños y enfocados, pensados para equipos que necesitan avanzar sin ruido.',
-      demoNote:
-        'Nombres, precios y funcionalidades son ficticios. Forman parte del prototipo visual.',
+        'Planes de escaneo de documentos y PDF de la DGI para equipos que necesitan avanzar sin ruido.',
       cta: 'Solicitar acceso',
       items: [
         {
-          name: 'Launchpad',
-          tagline: 'Lanza sin fricción',
+          name: 'Gratuito',
+          tagline: 'Hasta 25 lecturas al año',
           description:
-            'Checklists, notas de versión y coordinación para equipos que publican rápido.',
-          price: 'Desde 0 €/mes',
-          features: ['Hasta 3 proyectos', 'Notas de versión', 'Integración con GitHub'],
-          status: 'Ejemplo',
-          featured: true,
+            'Plan gratuito para un solo cliente. Escanea 25 documentos en imagen al año.',
+          price: '0 €/año',
+          features: ['Un solo cliente', 'Escanea 25 documentos en imagen', '25 lecturas al año'],
+          status: 'Activo',
         },
         {
-          name: 'Signal',
-          tagline: 'Tu producto, siempre visible',
+          name: 'Estándar',
+          tagline: '200 lecturas al año',
           description:
-            'Monitoriza uptime, latencia y estado de tus servicios desde un único panel.',
-          price: 'Desde 9 €/mes',
-          features: ['Monitorización global', 'Alertas', 'Página de estado'],
-          status: 'Ejemplo',
+            'Escanea 200 imágenes y obtén 200 PDF de la DGI. Un usuario simultáneo.',
+          price: '100 €/año',
+          features: ['200 imágenes al año', '200 PDF de la DGI', 'Un usuario simultáneo'],
+          status: 'Activo',
         },
         {
-          name: 'Fathom',
-          tagline: 'Analítica que respeta',
+          name: 'Empresarial',
+          tagline: '5000 imágenes y 5000 PDF de la DGI',
           description:
-            'Métricas esenciales sin cookies ni rastreadores. Solo lo que necesitas saber.',
-          price: 'Desde 6 €/mes',
-          features: ['Sin cookies', 'Eventos clave', 'Exportación de datos'],
-          status: 'Ejemplo',
+            'Plan para conglomerados con 5000 imágenes, 5000 PDF de la DGI y 3 usuarios simultáneos.',
+          price: '150 €/año',
+          features: ['5000 imágenes al año', '5000 PDF de la DGI', 'Conglomerados', '3 usuarios simultáneos'],
+          status: 'Activo',
         },
       ],
     },
@@ -302,13 +245,12 @@ export const siteContent: Record<Lang, SiteContent> = {
     meta: {
       title: 'saru — Product developer',
       description:
-        'saru’s portfolio: projects, SaaS products and a deliberate way of building. Prototype with sample content.',
+        "saru's portfolio: SaaS products and a deliberate way of building. Prototype with sample content.",
     },
     skipLink: 'Skip to content',
     nav: {
       label: 'Primary navigation',
       mobileLabel: 'Sections',
-      projects: 'Projects',
       products: 'Products',
       about: 'About',
       contact: 'Contact',
@@ -325,7 +267,7 @@ export const siteContent: Record<Lang, SiteContent> = {
       titleAccent: 'inevitable.',
       description:
         'I’m saru. I design and build clear, fast interfaces with attention to detail. This is a navigable prototype with sample content.',
-      primaryCta: 'Explore projects',
+      primaryCta: 'Explore products',
       secondaryCta: 'Let’s talk',
       demoBadge: 'Prototype · sample content',
       terminal: {
@@ -337,77 +279,39 @@ export const siteContent: Record<Lang, SiteContent> = {
         ],
       },
     },
-    projects: {
-      eyebrow: 'Projects',
-      title: 'Recent work',
-      intro:
-        'A selection of products and experiments where the detail matters as much as the idea.',
-      demoNote:
-        'Names, data and results are fictional. This prototype is for validating the visual direction.',
-      items: [
-        {
-          name: 'Registro Vial',
-          category: 'Accident reporting',
-          description:
-            'Capture location, parties, vehicles and evidence from a traffic accident in a guided flow.',
-          tags: [],
-          status: 'In progress',
-          cta: { label: 'Coming soon' },
-        },
-        {
-          name: 'Pulseboard',
-          category: 'Dashboard',
-          description:
-            'Real-time product metrics with configurable views and actionable alerts.',
-          tags: ['Next.js', 'PostgreSQL', 'Recharts'],
-          status: 'Prototype',
-        },
-        {
-          name: 'Shipyard',
-          category: 'CLI tool',
-          description:
-            'Automate versions, changelogs and deployments without leaving the terminal.',
-          tags: ['Node.js', 'CLI', 'GitHub Actions'],
-          status: 'Beta',
-        },
-      ],
-    },
     products: {
       eyebrow: 'SaaS products',
-      title: 'Tools in motion',
+      title: 'Mafi, multi agentic financial',
       intro:
-        'Small, focused products for teams that need to move forward without the noise.',
-      demoNote:
-        'Names, prices and features are fictional. They are part of the visual prototype.',
+        'Document scanning and DGI PDF plans for teams that need to move forward without the noise.',
       cta: 'Request access',
       items: [
         {
-          name: 'Launchpad',
-          tagline: 'Ship without friction',
+          name: 'Free',
+          tagline: 'Up to 25 readings per year',
           description:
-            'Checklists, release notes and coordination for teams that ship fast.',
-          price: 'From $0/mo',
-          features: ['Up to 3 projects', 'Release notes', 'GitHub integration'],
-          status: 'Sample',
-          featured: true,
+            'Free plan for a single client. Scan 25 image documents per year.',
+          price: '0 €/year',
+          features: ['Single client', 'Scan 25 image documents', '25 readings per year'],
+          status: 'Active',
         },
         {
-          name: 'Signal',
-          tagline: 'Your product, always visible',
+          name: 'Standard',
+          tagline: '200 readings per year',
           description:
-            'Monitor uptime, latency and service status from a single dashboard.',
-          price: 'From $9/mo',
-          features: ['Global monitoring', 'Alerts', 'Status page'],
-          status: 'Sample',
+            'Scan 200 images and get 200 DGI PDFs. One simultaneous user.',
+          price: '100 €/year',
+          features: ['200 images per year', '200 DGI PDFs', 'One simultaneous user'],
+          status: 'Active',
         },
         {
-          name: 'Fathom',
-          tagline: 'Analytics that respect',
+          name: 'Business',
+          tagline: '5000 images and 5000 DGI PDFs',
           description:
-            'Essential metrics without cookies or trackers. Only what you need to know.',
-          price: 'From $6/mo',
-          features: ['Cookie-free', 'Key events', 'Data export'],
-          status: 'Sample',
+            'Plan for conglomerates with 5000 images, 5000 DGI PDFs and 3 simultaneous users.',
+          price: '150 €/year',
+          features: ['5000 images per year', '5000 DGI PDFs', 'Conglomerates', '3 simultaneous users'],
+          status: 'Active',
         },
       ],
     },

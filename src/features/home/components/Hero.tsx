@@ -24,7 +24,7 @@ export const Hero = () => {
           <p className={styles.description}>{content.description}</p>
 
           <div className={styles.ctas}>
-            <a className={styles.primary} href="#proyectos">
+            <a className={styles.primary} href="#productos">
               {content.primaryCta}
               <svg
                 width="16"

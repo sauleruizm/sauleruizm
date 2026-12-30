@@ -62,7 +62,6 @@ export const Products = () => {
           ))}
         </div>
 
-        <p className={styles.demoNote}>{content.demoNote}</p>
       </div>
     </section>
   );
