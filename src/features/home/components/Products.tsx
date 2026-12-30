@@ -12,9 +12,12 @@ export const Products = () => {
         <header className={styles.header}>
           <p className={styles.eyebrow}>{content.eyebrow}</p>
           <div className={styles.headingRow}>
-            <h2 className={styles.title} id="products-title">
-              {content.title}
-            </h2>
+            <div>
+              <h2 className={styles.title} id="products-title">
+                {content.title}
+              </h2>
+              <p className={styles.eyebrow}>{content.subtitle}</p>
+            </div>
             <p className={styles.intro}>{content.intro}</p>
           </div>
         </header>
@@ -27,7 +30,6 @@ export const Products = () => {
             >
               <div className={styles.cardTop}>
                 <h3 className={styles.name}>{product.name}</h3>
-                <span className={styles.status}>{product.status}</span>
               </div>
 
               <p className={styles.tagline}>{product.tagline}</p>
