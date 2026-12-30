@@ -1,0 +1,24 @@
+{
+  "id": "balanced",
+  "name": "Equilibrado",
+  "description": "Modelos de OpenCode Go con coste contenido. Reserva DeepSeek Pro y Kimi para especificación, plan, revisión y seguridad.",
+  "billing": "OpenCode Go (10 USD/mes)",
+  "models": {
+    "orchestrator": "opencode-go/gpt-6-luna",
+    "spec-writer": "opencode-go/deepseek-v4-pro#high",
+    "designer": "opencode-go/grok-4.7#high",
+    "planner": "opencode-go/deepseek-v4-pro#high",
+    "implementer": "opencode-go/kimi-k2.7-code",
+    "verifier": "opencode-go/deepseek-v4.1-flash",
+    "reviewer": "opencode-go/kimi-k3.1-pro#high",
+    "security-reviewer": "opencode-go/deepseek-v4-pro#high",
+    "pr-writer": "opencode-go/glm-5.3-flash",
+    "docs-writer": "opencode-go/glm-5.3-flash",
+    "free-worker": "opencode-go/beam-free#low"
+  },
+  "notes": [
+    "Cada historia debe estimar tokens y coste en specs/<id>/models.md.",
+    "Si se agota la cuota Go, detenerse; no activar Extra Usage sin aprobación.",
+    "La revisión de seguridad requiere herramientas y revisión humana; el modelo no garantiza seguridad."
+  ]
+}

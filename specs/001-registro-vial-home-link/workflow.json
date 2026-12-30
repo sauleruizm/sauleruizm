@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "id": "001-registro-vial-home-link",
+  "title": "Registro Vial: enlace desde proyectos",
+  "profile": "balanced",
+  "createdAt": "2026-11-16T05:39:04.699Z",
+  "updatedAt": "2026-11-16T07:46:49.485Z",
+  "stages": {
+    "spec": {
+      "status": "approved",
+      "approval": {
+        "by": "saru",
+        "at": "2026-11-16T06:17:23.414Z",
+        "note": "Aprobado: alcance y criterios ES/EN",
+        "artifacts": [
+          {
+            "path": "specs/001-registro-vial-home-link/spec.md",
+            "sha256": "46457c2609bf281cb1b04b664ddaf8a129243fe9422a067567ee29d82541055d",
+            "issue": null
+          },
+          {
+            "path": "specs/001-registro-vial-home-link/acceptance.md",
+            "sha256": "2c7ebcdf336fefb911e658dab1f8b8a34c3ccca7c718539feb1cc9d319f25387",
+            "issue": null
+          }
+        ],
+        "stale": false
+      }
+    },
+    "design": {
+      "status": "approved",
+      "approval": {
+        "by": "saru",
+        "at": "2026-11-16T06:31:40.639Z",
+        "note": "Aprobado: CTA y paleta",
+        "artifacts": [
+          {
+            "path": "specs/001-registro-vial-home-link/design/design.md",
+            "sha256": "6727a1ee5ceddc682f10ebf88aa9f8d835df8b677aa427cf45abb86615acf767",
+            "issue": null
+          }
+        ],
+        "stale": false
+      }
+    },
+    "plan": {
+      "status": "approved",
+      "approval": {
+        "by": "saru",
+        "at": "2026-11-16T07:32:39.848Z",
+        "note": "Aprobado: T1–T4 completas",
+        "artifacts": [
+          {
+            "path": "specs/001-registro-vial-home-link/plan.md",
+            "sha256": "858504d0ca4971e912b2b023e9f1093e4f911ced7b6e0dc381e6ad07a9d6733a",
+            "issue": null
+          },
+          {
+            "path": "specs/001-registro-vial-home-link/tasks.md",
+            "sha256": "821558bd6d4f2b81c4a8a55aad73d905d6853da6a3b8ac23126153c48de26ff3",
+            "issue": null
+          },
+          {
+            "path": "specs/001-registro-vial-home-link/models.md",
+            "sha256": "74214bbb0a9542ea31c6ba17838c1bd03f45ad3a4737902015909255c74525a4",
+            "issue": null
+          }
+        ],
+        "stale": false
+      }
+    },
+    "implementation": {
+      "status": "done",
+      "approval": null
+    },
+    "verification": {
+      "status": "approved",
+      "approval": {
+        "by": "saru",
+        "at": "2026-11-16T07:46:49.441Z",
+        "note": "Aprobado: build/lint; audit pendiente",
+        "artifacts": [
+          {
+            "path": "specs/001-registro-vial-home-link/verification.md",
+            "sha256": "c4b8bf2a51806874a025704ec413ed34d75d5f2f5c1da3943f3bf36acbf51c6f",
+            "issue": null
+          }
+        ],
+        "stale": false
+      }
+    },
+    "review": {
+      "status": "pending",
+      "approval": null
+    },
+    "security": {
+      "status": "pending",
+      "approval": null
+    },
+    "commit": {
+      "status": "pending",
+      "approval": null
+    },
+    "pr": {
+      "status": "pending",
+      "approval": null
+    }
+  },
+  "history": [
+    {
+      "at": "2026-11-16T05:39:04.699Z",
+      "action": "init",
+      "by": "system",
+      "note": "Registro Vial: enlace desde proyectos [balanced]"
+    },
+    {
+      "at": "2026-11-16T06:12:50.093Z",
+      "action": "set:spec:pending-approval",
+      "by": "agent",
+      "note": "Spec y criterios redactados: tarjeta Registro Vial, CTA Próximamente/Coming soon no interactivo sin href, enlace externo seguro con href, sin tags, ES/EN, React+Vite/CSS Modules, requisitos SEO verificables."
+    },
+    {
+      "at": "2026-11-16T06:17:23.414Z",
+      "action": "approve:spec",
+      "by": "saru",
+      "note": "Aprobado: alcance y criterios ES/EN"
+    },
+    {
+      "at": "2026-11-16T06:29:51.554Z",
+      "action": "set:design:pending-approval",
+      "by": "agent",
+      "note": "Diseño y prototipo listos: CTA no interactivo sin href, enlace https con foco visible, sin tags, ES/EN, identidad dark/emerald. SEO documentado como consideración, no como auditoría."
+    },
+    {
+      "at": "2026-11-16T06:31:40.639Z",
+      "action": "approve:design",
+      "by": "saru",
+      "note": "Aprobado: CTA y paleta"
+    },
+    {
+      "at": "2026-11-16T06:37:05.021Z",
+      "action": "set:plan:pending-approval",
+      "by": "agent",
+      "note": "Plan, tareas y modelos redactados: 3 archivos acotados (site.ts, Projects.tsx, Projects.module.css), CTA no interactivo sin href y enlace externo seguro con href, sin tags, ES/EN, React/Vite+CSS Modules, SEO/CWV como comprobación manual. Sin dependencias ni cambios en src/."
+    },
+    {
+      "at": "2026-11-16T06:40:41.264Z",
+      "action": "approve:plan",
+      "by": "saru",
+      "note": "Aprobado: tareas y coste"
+    },
+    {
+      "at": "2026-11-16T06:43:44.456Z",
+      "action": "approval-stale",
+      "by": "system",
+      "note": "Un artefacto aprobado cambió."
+    },
+    {
+      "at": "2026-11-16T07:00:12.483Z",
+      "action": "set:plan:pending-approval",
+      "by": "agent",
+      "note": "Revalidación tras stale: T1 (site.ts) implementada y marcada done en tasks.md, lo que invalidó la aprobación del plan por cambio de hash. Plan/tareas/modelos reconciliados sin cambiar alcance: T1 done, T2-T4 restantes de implementación, T5 en verificación. Sin cambios en src ni en el alcance aprobado."
+    },
+    {
+      "at": "2026-11-16T07:11:15.469Z",
+      "action": "approve:plan",
+      "by": "saru",
+      "note": "Aprueba el plan actualizado, que conserva el alcance y registra T1 como completada. y la T2"
+    },
+    {
+      "at": "2026-11-16T07:13:33.608Z",
+      "action": "set:implementation:in-progress",
+      "by": "agent",
+      "note": ""
+    },
+    {
+      "at": "2026-11-16T07:15:46.040Z",
+      "action": "approval-stale",
+      "by": "system",
+      "note": "Un artefacto aprobado cambió."
+    },
+    {
+      "at": "2026-11-16T07:19:54.953Z",
+      "action": "set:plan:pending-approval",
+      "by": "agent",
+      "note": "Revalidación por stale: T1 (site.ts) y T2 (Projects.tsx) implementadas y marcadas done en tasks.md. Plan/tareas/modelos reconciliados sin cambiar alcance: T1/T2 done, T3/T4 restantes de implementación, T5 en verification. Coste restante ≈0,009 USD; sin cambios de perfil ni Extra Usage."
+    },
+    {
+      "at": "2026-11-16T07:21:15.302Z",
+      "action": "approve:plan",
+      "by": "saru",
+      "note": "Aprobado: T1/T2 y plan restante"
+    },
+    {
+      "at": "2026-11-16T07:24:47.464Z",
+      "action": "approval-stale",
+      "by": "system",
+      "note": "Un artefacto aprobado cambió."
+    },
+    {
+      "at": "2026-11-16T07:26:31.145Z",
+      "action": "set:plan:pending-approval",
+      "by": "agent",
+      "note": "Revalidación tras T3 completada"
+    },
+    {
+      "at": "2026-11-16T07:27:55.277Z",
+      "action": "approve:plan",
+      "by": "saru",
+      "note": "Aprobado: T1–T3 y T4"
+    },
+    {
+      "at": "2026-11-16T07:30:01.545Z",
+      "action": "approval-stale",
+      "by": "system",
+      "note": "Un artefacto aprobado cambió."
+    },
+    {
+      "at": "2026-11-16T07:31:13.019Z",
+      "action": "set:plan:pending-approval",
+      "by": "agent",
+      "note": "Revalidación tras T4; implementation code completo"
+    },
+    {
+      "at": "2026-11-16T07:32:39.849Z",
+      "action": "approve:plan",
+      "by": "saru",
+      "note": "Aprobado: T1–T4 completas"
+    },
+    {
+      "at": "2026-11-16T07:32:39.897Z",
+      "action": "set:implementation:done",
+      "by": "agent",
+      "note": "T1–T4 completadas; build y lint pasan"
+    },
+    {
+      "at": "2026-11-16T07:42:29.570Z",
+      "action": "set:verification:pending-approval",
+      "by": "agent",
+      "note": "Verificación ejecutada: build y lint pasan; T5 manual ES/EN, sin tags/ul vacía, CTA no interactivo sin href, escenario https en copia desechable, otras tarjetas y responsive comprobados. Puerta dependencies configurada falla (13 high) y se reporta; no es requerida. browser/visual/accessibility/seo/secrets/unit not-configured. Pendiente de aprobación humana; no se aprueba ni se avanza a review/security."
+    },
+    {
+      "at": "2026-11-16T07:46:49.441Z",
+      "action": "approve:verification",
+      "by": "saru",
+      "note": "Aprobado: build/lint; audit pendiente"
+    }
+  ]
+}

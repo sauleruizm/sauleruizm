@@ -1,0 +1,15 @@
+{
+  "commands": {
+    "build": "pnpm build",
+    "lint": "pnpm lint",
+    "unit": null,
+    "browser": null,
+    "visual": null,
+    "accessibility": null,
+    "seo": null,
+    "dependencies": "pnpm audit --audit-level=high",
+    "secrets": null
+  },
+  "required": ["build", "lint"],
+  "timeoutMs": 600000
+}

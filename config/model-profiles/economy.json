@@ -1,0 +1,25 @@
+{
+  "id": "economy",
+  "name": "Económico",
+  "description": "Modelos gratuitos de OpenCode Go. Sin fallback automático a modelos de pago.",
+  "billing": "OpenCode Go (modelos gratuitos)",
+  "models": {
+    "orchestrator": "opencode-go/beam-free#high",
+    "spec-writer": "opencode-go/longcat-2.5-free",
+    "designer": "opencode-go/beam-free#high",
+    "planner": "opencode-go/longcat-2.5-free",
+    "implementer": "opencode-go/beam-free#high",
+    "verifier": "opencode-go/iceman-contributor-free",
+    "reviewer": "opencode-go/longcat-2.5-free",
+    "security-reviewer": "opencode-go/iceman-contributor-free",
+    "pr-writer": "opencode-go/iceman-contributor-free",
+    "docs-writer": "opencode-go/iceman-contributor-free",
+    "free-worker": "opencode-go/beam-free#low"
+  },
+  "notes": [
+    "Beam Free, LongCat 2.5 Free e Iceman Contributor Free son gratuitos en Go; verifica disponibilidad antes de ejecutar.",
+    "Si un modelo gratuito no está disponible, detenerse; no cambiar a un modelo de pago.",
+    "Si el diseño necesita visión, se puede evaluar opencode/nemotron-3.5-super-vl-free como alternativa gratuita fuera de Go, con aprobación.",
+    "El perfil gratuito no sustituye la revisión humana de seguridad ni las herramientas especializadas."
+  ]
+}
